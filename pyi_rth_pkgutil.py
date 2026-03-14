@@ -1,0 +1,4 @@
+﻿# Source Generated with Decompyle++
+# File: pyi_rth_pkgutil.pyc (Python 3.13)
+
+# WARNING: Decompyle incomplete

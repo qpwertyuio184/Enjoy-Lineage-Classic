@@ -1,0 +1,113 @@
+﻿# Source Generated with Decompyle++
+# File: auxfuncs.pyc (Python 3.13)
+
+__doc__ = '\nAuxiliary functions for f2py2e.\n\nCopyright 1999 -- 2011 Pearu Peterson all rights reserved.\nCopyright 2011 -- present NumPy Developers.\nPermission to use, modify, and distribute this software is given under the\nterms of the NumPy (BSD style) LICENSE.\n\nNO WARRANTY IS EXPRESSED OR IMPLIED.  USE AT YOUR OWN RISK.\n'
+import pprint
+import sys
+import re
+import types
+from functools import reduce
+from copy import deepcopy
+from  import __version__
+from  import cfuncs
+from cfuncs import errmess
+__all__ = [
+    'applyrules',
+    'debugcapi',
+    'dictappend',
+    'errmess',
+    'gentitle',
+    'getargs2',
+    'getcallprotoargument',
+    'getcallstatement',
+    'getfortranname',
+    'getpymethoddef',
+    'getrestdoc',
+    'getusercode',
+    'getusercode1',
+    'getdimension',
+    'hasbody',
+    'hascallstatement',
+    'hascommon',
+    'hasexternals',
+    'hasinitvalue',
+    'hasnote',
+    'hasresultnote',
+    'isallocatable',
+    'isarray',
+    'isarrayofstrings',
+    'ischaracter',
+    'ischaracterarray',
+    'ischaracter_or_characterarray',
+    'iscomplex',
+    'iscomplexarray',
+    'iscomplexfunction',
+    'iscomplexfunction_warn',
+    'isdouble',
+    'isdummyroutine',
+    'isexternal',
+    'isfunction',
+    'isfunction_wrap',
+    'isint1',
+    'isint1array',
+    'isinteger',
+    'isintent_aux',
+    'isintent_c',
+    'isintent_callback',
+    'isintent_copy',
+    'isintent_dict',
+    'isintent_hide',
+    'isintent_in',
+    'isintent_inout',
+    'isintent_inplace',
+    'isintent_nothide',
+    'isintent_out',
+    'isintent_overwrite',
+    'islogical',
+    'islogicalfunction',
+    'islong_complex',
+    'islong_double',
+    'islong_doublefunction',
+    'islong_long',
+    'islong_longfunction',
+    'ismodule',
+    'ismoduleroutine',
+    'isoptional',
+    'isprivate',
+    'isvariable',
+    'isrequired',
+    'isroutine',
+    'isscalar',
+    'issigned_long_longarray',
+    'isstring',
+    'isstringarray',
+    'isstring_or_stringarray',
+    'isstringfunction',
+    'issubroutine',
+    'get_f2py_modulename',
+    'issubroutine_wrap',
+    'isthreadsafe',
+    'isunsigned',
+    'isunsigned_char',
+    'isunsigned_chararray',
+    'isunsigned_long_long',
+    'isunsigned_long_longarray',
+    'isunsigned_short',
+    'isunsigned_shortarray',
+    'l_and',
+    'l_not',
+    'l_or',
+    'outmess',
+    'replace',
+    'show',
+    'stripcomma',
+    'throw_error',
+    'isattr_value',
+    'getuseblocks',
+    'process_f2cmap_dict']
+f2py_version = __version__.version
+show = pprint.pprint
+options = { }
+debugoptions = []
+wrapfuncs = 1
+# WARNING: Decompyle incomplete

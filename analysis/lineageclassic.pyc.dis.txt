@@ -1,0 +1,4742 @@
+﻿PYC header: f30d0d0a000000000000000000000000
+Code object: <code object <module> at 0x000002966BBF9B00, file "lineageclassic.py", line 1>
+
+== DISASSEMBLY ==
+
+   0            RESUME                   0
+
+   1            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (ctypes)
+                STORE_NAME               0 (ctypes)
+
+   3            LOAD_NAME                0 (ctypes)
+                LOAD_ATTR                2 (windll)
+                LOAD_ATTR                4 (shcore)
+                LOAD_ATTR                7 (SetProcessDpiAwareness + NULL|self)
+                LOAD_CONST               2 (1)
+                CALL                     1
+                POP_TOP
+
+   5            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              4 (sys)
+                STORE_NAME               4 (sys)
+
+   6            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              5 (threading)
+                STORE_NAME               5 (threading)
+
+   7            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              6 (time)
+                STORE_NAME               6 (time)
+
+   8            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              7 (numpy)
+                STORE_NAME               8 (np)
+
+   9            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              9 (cv2)
+                STORE_NAME               9 (cv2)
+
+  10            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             10 (mss)
+                STORE_NAME              10 (mss)
+
+  11            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             11 (math)
+                STORE_NAME              11 (math)
+
+  12            LOAD_CONST               0 (0)
+                LOAD_CONST               3 (('QtCore', 'QtGui', 'QtWidgets'))
+                IMPORT_NAME             12 (PyQt5)
+                IMPORT_FROM             13 (QtCore)
+                STORE_NAME              13 (QtCore)
+                IMPORT_FROM             14 (QtGui)
+                STORE_NAME              14 (QtGui)
+                IMPORT_FROM             15 (QtWidgets)
+                STORE_NAME              15 (QtWidgets)
+                POP_TOP
+
+  14            LOAD_NAME               13 (QtCore)
+                LOAD_ATTR               32 (QCoreApplication)
+                LOAD_ATTR               35 (setAttribute + NULL|self)
+                LOAD_NAME               13 (QtCore)
+                LOAD_ATTR               36 (Qt)
+                LOAD_ATTR               38 (AA_EnableHighDpiScaling)
+                LOAD_CONST               4 (False)
+                CALL                     2
+                POP_TOP
+
+  15            LOAD_NAME               13 (QtCore)
+                LOAD_ATTR               32 (QCoreApplication)
+                LOAD_ATTR               35 (setAttribute + NULL|self)
+                LOAD_NAME               13 (QtCore)
+                LOAD_ATTR               36 (Qt)
+                LOAD_ATTR               40 (AA_UseHighDpiPixmaps)
+                LOAD_CONST               4 (False)
+                CALL                     2
+                POP_TOP
+
+  17            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             21 (random)
+                STORE_NAME              21 (random)
+
+  18            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             22 (win32gui)
+                STORE_NAME              22 (win32gui)
+
+  19            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             23 (win32con)
+                STORE_NAME              23 (win32con)
+
+  20            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             24 (win32api)
+                STORE_NAME              24 (win32api)
+
+  21            LOAD_CONST               0 (0)
+                LOAD_CONST               5 (('QDateTime',))
+                IMPORT_NAME             25 (PyQt5.QtCore)
+                IMPORT_FROM             26 (QDateTime)
+                STORE_NAME              26 (QDateTime)
+                POP_TOP
+
+  23            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             27 (win32process)
+                STORE_NAME              27 (win32process)
+
+  24            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             28 (psutil)
+                STORE_NAME              28 (psutil)
+
+  30            LOAD_CONST               6 ((241, 0))
+                UNPACK_SEQUENCE          2
+                STORE_NAME              29 (DETECT_X1)
+                STORE_NAME              30 (DETECT_Y1)
+
+  31            LOAD_CONST               7 ((1980, 795))
+                UNPACK_SEQUENCE          2
+                STORE_NAME              31 (DETECT_X2)
+                STORE_NAME              32 (DETECT_Y2)
+
+  34            LOAD_CONST               8 ((1535, 0, 1680, 650))
+
+  33            BUILD_LIST               1
+                STORE_NAME              33 (EXCLUDE_ZONES)
+
+  37            LOAD_CONST               9 ((860, 272, 1060, 501))
+                STORE_NAME              34 (CENTER_ZONE)
+
+  39            LOAD_CONST              10 ((240, 0, 975, 397))
+                STORE_NAME              35 (ZONE1)
+
+  40            LOAD_CONST              11 ((240, 398, 975, 795))
+                STORE_NAME              36 (ZONE2)
+
+  41            LOAD_CONST              12 ((950, 0, 1540, 396))
+                STORE_NAME              37 (ZONE3)
+
+  42            LOAD_CONST              13 ((950, 397, 1610, 795))
+                STORE_NAME              38 (ZONE4)
+
+  44            LOAD_CONST              14 (4)
+                STORE_NAME              39 (movement_threshold)
+
+  45            LOAD_CONST              15 (25)
+                STORE_NAME              40 (min_monster_size)
+
+  51            LOAD_CONST              16 (<code object is_safe_zone_color at 0x000002966BA7C3F0, file "lineageclassic.py", line 51>)
+                MAKE_FUNCTION
+                STORE_NAME              41 (is_safe_zone_color)
+
+  66            LOAD_CONST              17 (50)
+                STORE_NAME              42 (CLUSTER_RADIUS)
+
+  67            LOAD_CONST              18 (10)
+                STORE_NAME              43 (CLICK_RADIUS)
+
+  68            LOAD_CONST              18 (10)
+                STORE_NAME              44 (TRACK_RADIUS)
+
+  69            LOAD_CONST              19 (0.05)
+                STORE_NAME              45 (MEMORY_TIME)
+
+  71            LOAD_CONST              20 (0.1)
+                STORE_GLOBAL            46 (last_sword_time)
+
+  73            LOAD_CONST              17 (50)
+                STORE_NAME              47 (RED_SUPPRESS_RADIUS)
+
+  75            LOAD_CONST              21 ('macro_settings.json')
+                STORE_NAME              48 (SETTINGS_FILE)
+
+  78            BUILD_MAP                0
+                STORE_NAME              49 (stable_positions)
+
+  79            LOAD_CONST              22 (0.001)
+                STORE_NAME              50 (STABLE_ALPHA)
+
+  82            LOAD_CONST              23 (63899811)
+                BUILD_SET                1
+                STORE_NAME              51 (MONSTER_CURSORS)
+
+  83            LOAD_CONST              24 ('monster_cursor.txt')
+                STORE_NAME              52 (CURSOR_FILE)
+
+  86            LOAD_CONST              25 ((964, 393))
+                STORE_NAME              53 (MY_CHAR_CENTER)
+
+  89            LOAD_CONST               0 (0)
+
+  90            LOAD_CONST               0 (0)
+
+  91            LOAD_CONST              26 (1920)
+
+  92            LOAD_CONST              27 (1080)
+
+  88            LOAD_CONST              28 (('top', 'left', 'width', 'height'))
+                BUILD_CONST_KEY_MAP      4
+                STORE_NAME              54 (monitor)
+
+  95            LOAD_CONST               4 (False)
+                STORE_GLOBAL            55 (detection_on)
+
+  96            LOAD_CONST               4 (False)
+                STORE_GLOBAL            56 (caps_was_down)
+
+  97            LOAD_CONST               4 (False)
+                STORE_GLOBAL            57 (num_was_down)
+
+  98            LOAD_CONST              29 (True)
+                STORE_GLOBAL            58 (app_running)
+
+ 100            LOAD_CONST               1 (None)
+                STORE_GLOBAL            59 (locked_target)
+
+ 101            LOAD_CONST               0 (0)
+                STORE_NAME              60 (locked_last_seen)
+
+ 103            BUILD_LIST               0
+                STORE_GLOBAL            61 (failed_targets)
+
+ 104            LOAD_CONST              30 (0.5)
+                STORE_NAME              62 (FAILED_TARGET_TIME)
+
+ 105            LOAD_CONST              18 (10)
+                STORE_NAME              63 (FAILED_RADIUS)
+
+ 107            LOAD_CONST               1 (None)
+                STORE_GLOBAL            64 (last_failed_target)
+
+ 109            LOAD_CONST               0 (0)
+                STORE_GLOBAL            65 (scan_index)
+
+ 110            LOAD_CONST               0 (0)
+                STORE_GLOBAL            66 (last_scan_time)
+
+ 112            LOAD_CONST               0 (0)
+                STORE_NAME              67 (prev_right_click)
+
+ 113            LOAD_CONST               0 (0)
+                STORE_NAME              68 (last_click_time)
+
+ 115            BUILD_LIST               0
+                STORE_GLOBAL            69 (point_history)
+
+ 116            LOAD_CONST              31 ((0, 0))
+                STORE_GLOBAL            70 (last_mouse_pos)
+
+ 117            LOAD_CONST               0 (0)
+                STORE_GLOBAL            71 (last_input_time)
+
+ 118            LOAD_CONST               0 (0)
+                STORE_GLOBAL            72 (last_macro_move_time)
+
+ 119            LOAD_CONST               0 (0)
+                STORE_GLOBAL            73 (manual_control_until)
+
+ 120            LOAD_CONST               0 (0)
+                STORE_GLOBAL            74 (manual_blue_until)
+
+ 121            LOAD_CONST               0 (0)
+                STORE_GLOBAL            75 (manual_red_until)
+
+ 122            LOAD_CONST               4 (False)
+                STORE_GLOBAL            76 (user_control_active)
+
+ 128            LOAD_CONST               0 (0)
+                STORE_GLOBAL            77 (red_hold_until)
+
+ 129            LOAD_CONST               4 (False)
+                STORE_GLOBAL            78 (blue_active)
+
+ 130            LOAD_CONST               0 (0)
+                STORE_GLOBAL            79 (blue_hold_until)
+
+ 131            LOAD_CONST               0 (0)
+                STORE_GLOBAL            80 (last_attack_cursor_time)
+
+ 137            LOAD_CONST              32 (<code object distance at 0x000002966B955A10, file "lineageclassic.py", line 137>)
+                MAKE_FUNCTION
+                STORE_NAME              81 (distance)
+
+ 148            LOAD_CONST              33 ((913, 313, 1001, 469))
+                STORE_NAME              82 (CHAR_ATTACK_RECT)
+
+ 149            LOAD_CONST              34 (30)
+                STORE_NAME              83 (CORNER_RADIUS)
+
+ 151            LOAD_CONST              35 (<code object in_attack_radius at 0x000002966BA78DF0, file "lineageclassic.py", line 151>)
+                MAKE_FUNCTION
+                STORE_NAME              84 (in_attack_radius)
+
+ 182            LOAD_CONST              36 ((896, 296, 1017, 484))
+                STORE_NAME              85 (CHAR_MID_RECT)
+
+ 183            LOAD_CONST              34 (30)
+                STORE_NAME              86 (MID_CORNER_RADIUS)
+
+ 185            LOAD_CONST              37 (<code object in_mid_radius at 0x000002966BAB8950, file "lineageclassic.py", line 185>)
+                MAKE_FUNCTION
+                STORE_NAME              87 (in_mid_radius)
+
+ 215            LOAD_CONST              38 ((181, 199, 207))
+                STORE_NAME              88 (WHITE_BASE)
+
+ 216            LOAD_CONST              39 ((189, 96, 59))
+                STORE_NAME              89 (RED_BASE)
+
+ 217            LOAD_CONST              40 ((176, 116, 140))
+                STORE_NAME              90 (SAFE_BASE)
+
+ 218            LOAD_CONST              41 ((230, 148, 122))
+                STORE_NAME              91 (SAFE2_BASE)
+
+ 220            LOAD_CONST              42 (45)
+                STORE_NAME              92 (WHITE_TOL)
+
+ 221            LOAD_CONST              43 (55)
+                STORE_NAME              93 (RED_TOL)
+
+ 222            LOAD_CONST              17 (50)
+                STORE_NAME              94 (SAFE_TOL)
+
+ 223            LOAD_CONST              44 (60)
+                STORE_NAME              95 (SAFE2_TOL)
+
+ 225            LOAD_CONST              45 (<code object color_match at 0x000002966BAEC030, file "lineageclassic.py", line 225>)
+                MAKE_FUNCTION
+                STORE_NAME              96 (color_match)
+
+ 235            LOAD_CONST              46 (<code object in_exclude_area at 0x000002966B950CB0, file "lineageclassic.py", line 235>)
+                MAKE_FUNCTION
+                STORE_NAME              97 (in_exclude_area)
+
+ 244            LOAD_CONST              47 (<code object is_hunting_zone at 0x000002966BA65490, file "lineageclassic.py", line 244>)
+                MAKE_FUNCTION
+                STORE_NAME              98 (is_hunting_zone)
+
+ 287            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              48 (<code object Overlay at 0x000002966B94BEE0, file "lineageclassic.py", line 287>)
+                MAKE_FUNCTION
+                LOAD_CONST              49 ('Overlay')
+                LOAD_NAME               15 (QtWidgets)
+                LOAD_ATTR              198 (QWidget)
+                CALL                     3
+                STORE_NAME             100 (Overlay)
+
+ 422            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              50 (<code object ControlPanel at 0x000002966B7B7C90, file "lineageclassic.py", line 422>)
+                MAKE_FUNCTION
+                LOAD_CONST              51 ('ControlPanel')
+                LOAD_NAME               15 (QtWidgets)
+                LOAD_ATTR              198 (QWidget)
+                CALL                     3
+                STORE_NAME             101 (ControlPanel)
+
+1028            LOAD_CONST              52 (<code object cluster_points at 0x000002966BBE9260, file "lineageclassic.py", line 1028>)
+                MAKE_FUNCTION
+                STORE_NAME             102 (cluster_points)
+
+1067            LOAD_CONST              53 (<code object is_notice_active at 0x000002966BA7B450, file "lineageclassic.py", line 1067>)
+                MAKE_FUNCTION
+                STORE_NAME             103 (is_notice_active)
+
+1095            LOAD_CONST              54 (<code object detection_loop at 0x000002966BBF22C0, file "lineageclassic.py", line 1095>)
+                MAKE_FUNCTION
+                STORE_NAME             104 (detection_loop)
+
+1968            LOAD_NAME               15 (QtWidgets)
+                LOAD_ATTR              210 (QApplication)
+                PUSH_NULL
+                LOAD_NAME                4 (sys)
+                LOAD_ATTR              212 (argv)
+                CALL                     1
+                STORE_NAME             107 (app)
+
+1969            LOAD_NAME              107 (app)
+                LOAD_ATTR              217 (setStyle + NULL|self)
+                LOAD_CONST              55 ('windows')
+                CALL                     1
+                POP_TOP
+
+1971            LOAD_NAME               14 (QtGui)
+                LOAD_ATTR              218 (QFont)
+                PUSH_NULL
+                LOAD_CONST              56 ('���� ���')
+                LOAD_CONST              57 (9)
+                CALL                     2
+                STORE_NAME             110 (font)
+
+1972            LOAD_NAME              107 (app)
+                LOAD_ATTR              223 (setFont + NULL|self)
+                LOAD_NAME              110 (font)
+                CALL                     1
+                POP_TOP
+
+1974            LOAD_NAME              100 (Overlay)
+                PUSH_NULL
+                CALL                     0
+                STORE_NAME             112 (overlay)
+
+1975            LOAD_NAME              112 (overlay)
+                LOAD_ATTR              227 (show + NULL|self)
+                CALL                     0
+                POP_TOP
+
+1977            LOAD_NAME              101 (ControlPanel)
+                PUSH_NULL
+                CALL                     0
+                STORE_NAME             114 (panel)
+
+1978            LOAD_NAME              114 (panel)
+                LOAD_ATTR              227 (show + NULL|self)
+                CALL                     0
+                POP_TOP
+
+1979            LOAD_NAME              114 (panel)
+                LOAD_ATTR              231 (raise_ + NULL|self)
+                CALL                     0
+                POP_TOP
+
+1980            LOAD_NAME              114 (panel)
+                LOAD_ATTR              233 (activateWindow + NULL|self)
+                CALL                     0
+                POP_TOP
+
+1982            LOAD_CONST              58 (<code object find_windows at 0x000002966B956310, file "lineageclassic.py", line 1982>)
+                MAKE_FUNCTION
+                STORE_NAME             117 (find_windows)
+
+2006            LOAD_CONST              59 (<code object force_topmost_loop at 0x000002966BBE55C0, file "lineageclassic.py", line 2006>)
+                MAKE_FUNCTION
+                STORE_NAME             118 (force_topmost_loop)
+
+2048            LOAD_NAME                6 (time)
+                LOAD_ATTR              238 (sleep)
+                PUSH_NULL
+                LOAD_CONST               2 (1)
+                CALL                     1
+                POP_TOP
+
+2050            LOAD_NAME                5 (threading)
+                LOAD_ATTR              240 (Thread)
+                PUSH_NULL
+
+2051            LOAD_NAME              118 (force_topmost_loop)
+
+2052            LOAD_NAME              114 (panel)
+                BUILD_TUPLE              1
+
+2053            LOAD_CONST              29 (True)
+
+2050            LOAD_CONST              60 (('target', 'args', 'daemon'))
+                CALL_KW                  3
+
+2054            LOAD_ATTR              243 (start + NULL|self)
+                CALL                     0
+                POP_TOP
+
+2059            NOP
+
+2060    L1:     LOAD_NAME              122 (open)
+                PUSH_NULL
+                LOAD_NAME               52 (CURSOR_FILE)
+                LOAD_CONST              61 ('r')
+                CALL                     2
+                BEFORE_WITH
+        L2:     STORE_NAME             123 (f)
+
+2061            LOAD_NAME              124 (int)
+                PUSH_NULL
+                LOAD_NAME              123 (f)
+                LOAD_ATTR              251 (read + NULL|self)
+                CALL                     0
+                LOAD_ATTR              253 (strip + NULL|self)
+                CALL                     0
+                CALL                     1
+                STORE_NAME             127 (saved_cursor)
+
+2062            LOAD_NAME               51 (MONSTER_CURSORS)
+                EXTENDED_ARG             1
+                LOAD_ATTR              257 (clear + NULL|self)
+                CALL                     0
+                POP_TOP
+
+2063            LOAD_NAME               51 (MONSTER_CURSORS)
+                EXTENDED_ARG             1
+                LOAD_ATTR              259 (add + NULL|self)
+                LOAD_NAME              127 (saved_cursor)
+                CALL                     1
+                POP_TOP
+
+2064            LOAD_NAME              130 (print)
+                PUSH_NULL
+                LOAD_CONST              62 ('����� ���� Ŀ�� �ε�:')
+                LOAD_NAME              127 (saved_cursor)
+                CALL                     2
+                POP_TOP
+
+2060    L3:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+
+2068    L4:     LOAD_NAME                5 (threading)
+                LOAD_ATTR              240 (Thread)
+                PUSH_NULL
+                LOAD_NAME              104 (detection_loop)
+                LOAD_NAME              112 (overlay)
+                LOAD_NAME              114 (panel)
+                BUILD_TUPLE              2
+                LOAD_CONST              29 (True)
+                LOAD_CONST              60 (('target', 'args', 'daemon'))
+                CALL_KW                  3
+                LOAD_ATTR              243 (start + NULL|self)
+                CALL                     0
+                POP_TOP
+
+2070            LOAD_NAME                4 (sys)
+                EXTENDED_ARG             1
+                LOAD_ATTR              262 (exit)
+                PUSH_NULL
+                LOAD_NAME              107 (app)
+                EXTENDED_ARG             1
+                LOAD_ATTR              265 (exec_ + NULL|self)
+                CALL                     0
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+2060    L5:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L6)
+                RERAISE                  2
+        L6:     POP_TOP
+        L7:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+        L8:     JUMP_BACKWARD_NO_INTERRUPT 83 (to L4)
+
+  --    L9:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L10:     PUSH_EXC_INFO
+
+2065            POP_TOP
+
+2066            LOAD_NAME              130 (print)
+                PUSH_NULL
+                LOAD_CONST              63 ('����� Ŀ�� ����')
+                CALL                     1
+                POP_TOP
+       L11:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 98 (to L4)
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L10 [0]
+  L2 to L3 -> L5 [1] lasti
+  L3 to L4 -> L10 [0]
+  L5 to L7 -> L9 [3] lasti
+  L7 to L8 -> L10 [0]
+  L9 to L10 -> L10 [0]
+  L10 to L11 -> L12 [1] lasti
+
+
+== NESTED CODE OBJECTS ==
+
+-- is_safe_zone_color --
+ 51           RESUME                   0
+
+ 54           LOAD_CONST               1 (130)
+              LOAD_FAST                0 (r)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        6 (to L1)
+              LOAD_CONST               2 (185)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       35 (to L6)
+              JUMP_FORWARD             2 (to L2)
+      L1:     POP_TOP
+              JUMP_FORWARD            32 (to L6)
+      L2:     LOAD_CONST               3 (160)
+              LOAD_FAST                1 (g)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        6 (to L3)
+              LOAD_CONST               4 (205)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       19 (to L6)
+              JUMP_FORWARD             2 (to L4)
+      L3:     POP_TOP
+              JUMP_FORWARD            16 (to L6)
+      L4:     LOAD_CONST               5 (200)
+              LOAD_FAST                2 (b)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        7 (to L5)
+              LOAD_CONST               6 (230)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        3 (to L6)
+              NOP
+
+ 55           RETURN_CONST             7 (True)
+
+ 54   L5:     POP_TOP
+
+ 58   L6:     LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                0 (r)
+              LOAD_CONST               8 (176)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_CONST               9 (6)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       37 (to L7)
+              LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                1 (g)
+              LOAD_CONST              10 (116)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_CONST               9 (6)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       19 (to L7)
+              LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                2 (b)
+              LOAD_CONST              11 (140)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_CONST               9 (6)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        1 (to L7)
+
+ 59           RETURN_CONST             7 (True)
+
+ 61   L7:     LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                0 (r)
+              LOAD_CONST               6 (230)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_CONST               9 (6)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       37 (to L8)
+              LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                1 (g)
+              LOAD_CONST              12 (148)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_CONST               9 (6)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       19 (to L8)
+              LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                2 (b)
+              LOAD_CONST              13 (122)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_CONST               9 (6)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        1 (to L8)
+
+ 62           RETURN_CONST             7 (True)
+
+ 64   L8:     RETURN_CONST            14 (False)
+
+-- distance --
+137           RESUME                   0
+
+138           LOAD_GLOBAL              0 (math)
+              LOAD_ATTR                2 (hypot)
+              PUSH_NULL
+              LOAD_FAST                0 (p1)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                1 (p2)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (p1)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              LOAD_FAST                1 (p2)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              BINARY_OP               10 (-)
+              CALL                     2
+              RETURN_VALUE
+
+-- in_attack_radius --
+151            RESUME                   0
+
+153            LOAD_GLOBAL              0 (CHAR_ATTACK_RECT)
+               UNPACK_SEQUENCE          4
+               STORE_FAST_STORE_FAST   18 (x1, y1)
+               STORE_FAST_STORE_FAST   52 (x2, y2)
+
+154            LOAD_FAST                0 (p)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   86 (x, y)
+
+157            LOAD_FAST                1 (x1)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               LOAD_FAST                5 (x)
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       13 (to L1)
+               LOAD_FAST                3 (x2)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       18 (to L4)
+               JUMP_FORWARD             2 (to L2)
+       L1:     POP_TOP
+               JUMP_FORWARD            15 (to L4)
+       L2:     LOAD_FAST_LOAD_FAST     38 (y1, y)
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        7 (to L3)
+               LOAD_FAST                4 (y2)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        3 (to L4)
+               NOP
+
+158            RETURN_CONST             1 (True)
+
+157    L3:     POP_TOP
+
+160    L4:     LOAD_FAST_LOAD_FAST     21 (x1, x)
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        6 (to L5)
+               LOAD_FAST                3 (x2)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       33 (to L8)
+               JUMP_FORWARD             2 (to L6)
+       L5:     POP_TOP
+               JUMP_FORWARD            30 (to L8)
+       L6:     LOAD_FAST                2 (y1)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               LOAD_FAST                6 (y)
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       14 (to L7)
+               LOAD_FAST                4 (y2)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        3 (to L8)
+               NOP
+
+161            RETURN_CONST             1 (True)
+
+160    L7:     POP_TOP
+
+165    L8:     LOAD_FAST                1 (x1)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               LOAD_FAST                2 (y1)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              2
+
+166            LOAD_FAST                3 (x2)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               LOAD_FAST                2 (y1)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              2
+
+167            LOAD_FAST                1 (x1)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               LOAD_FAST                4 (y2)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               BUILD_TUPLE              2
+
+168            LOAD_FAST                3 (x2)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               LOAD_FAST                4 (y2)
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               BUILD_TUPLE              2
+
+164            BUILD_LIST               4
+               STORE_FAST               7 (corners)
+
+171            LOAD_FAST                7 (corners)
+               GET_ITER
+       L9:     FOR_ITER                29 (to L11)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (cx, cy)
+
+172            LOAD_GLOBAL              5 (distance + NULL)
+               LOAD_FAST_LOAD_FAST     86 (x, y)
+               BUILD_TUPLE              2
+               LOAD_FAST_LOAD_FAST    137 (cx, cy)
+               BUILD_TUPLE              2
+               CALL                     2
+               LOAD_GLOBAL              2 (CORNER_RADIUS)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_TRUE         2 (to L10)
+               JUMP_BACKWARD           29 (to L9)
+
+173   L10:     POP_TOP
+               RETURN_CONST             1 (True)
+
+171   L11:     END_FOR
+               POP_TOP
+
+175            RETURN_CONST             2 (False)
+
+-- in_mid_radius --
+185            RESUME                   0
+
+187            LOAD_GLOBAL              0 (CHAR_MID_RECT)
+               UNPACK_SEQUENCE          4
+               STORE_FAST_STORE_FAST   18 (x1, y1)
+               STORE_FAST_STORE_FAST   52 (x2, y2)
+
+188            LOAD_FAST                0 (p)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   86 (x, y)
+
+191            LOAD_FAST                1 (x1)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               LOAD_FAST                5 (x)
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       13 (to L1)
+               LOAD_FAST                3 (x2)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       18 (to L4)
+               JUMP_FORWARD             2 (to L2)
+       L1:     POP_TOP
+               JUMP_FORWARD            15 (to L4)
+       L2:     LOAD_FAST_LOAD_FAST     38 (y1, y)
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        7 (to L3)
+               LOAD_FAST                4 (y2)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        3 (to L4)
+               NOP
+
+192            RETURN_CONST             1 (True)
+
+191    L3:     POP_TOP
+
+194    L4:     LOAD_FAST_LOAD_FAST     21 (x1, x)
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        6 (to L5)
+               LOAD_FAST                3 (x2)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       33 (to L8)
+               JUMP_FORWARD             2 (to L6)
+       L5:     POP_TOP
+               JUMP_FORWARD            30 (to L8)
+       L6:     LOAD_FAST                2 (y1)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               LOAD_FAST                6 (y)
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       14 (to L7)
+               LOAD_FAST                4 (y2)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        3 (to L8)
+               NOP
+
+195            RETURN_CONST             1 (True)
+
+194    L7:     POP_TOP
+
+199    L8:     LOAD_FAST                1 (x1)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               LOAD_FAST                2 (y1)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              2
+
+200            LOAD_FAST                3 (x2)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               LOAD_FAST                2 (y1)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              2
+
+201            LOAD_FAST                1 (x1)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP                0 (+)
+               LOAD_FAST                4 (y2)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               BUILD_TUPLE              2
+
+202            LOAD_FAST                3 (x2)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               LOAD_FAST                4 (y2)
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               BINARY_OP               10 (-)
+               BUILD_TUPLE              2
+
+198            BUILD_LIST               4
+               STORE_FAST               7 (corners)
+
+205            LOAD_FAST                7 (corners)
+               GET_ITER
+       L9:     FOR_ITER                29 (to L11)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (cx, cy)
+
+206            LOAD_GLOBAL              5 (distance + NULL)
+               LOAD_FAST_LOAD_FAST     86 (x, y)
+               BUILD_TUPLE              2
+               LOAD_FAST_LOAD_FAST    137 (cx, cy)
+               BUILD_TUPLE              2
+               CALL                     2
+               LOAD_GLOBAL              2 (MID_CORNER_RADIUS)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_TRUE         2 (to L10)
+               JUMP_BACKWARD           29 (to L9)
+
+207   L10:     POP_TOP
+               RETURN_CONST             1 (True)
+
+205   L11:     END_FOR
+               POP_TOP
+
+209            RETURN_CONST             2 (False)
+
+-- color_match --
+225           RESUME                   0
+
+227           LOAD_FAST                3 (base)
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   86 (br, bg)
+              STORE_FAST               7 (bb)
+
+230           LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST_LOAD_FAST      5 (r, br)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_FAST                4 (tol)
+              COMPARE_OP              42 (<=)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       39 (to L1)
+              POP_TOP
+
+231           LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST_LOAD_FAST     22 (g, bg)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_FAST                4 (tol)
+              COMPARE_OP              42 (<=)
+
+230           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L1)
+              POP_TOP
+
+232           LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST_LOAD_FAST     39 (b, bb)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_FAST                4 (tol)
+              COMPARE_OP              42 (<=)
+
+229   L1:     RETURN_VALUE
+
+-- in_exclude_area --
+235           RESUME                   0
+
+236           LOAD_GLOBAL              0 (EXCLUDE_ZONES)
+              GET_ITER
+      L1:     FOR_ITER                42 (to L7)
+              UNPACK_SEQUENCE          4
+              STORE_FAST_STORE_FAST   35 (x1, y1)
+              STORE_FAST_STORE_FAST   69 (x2, y2)
+
+237           LOAD_FAST_LOAD_FAST     32 (x1, x)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        8 (to L3)
+              LOAD_FAST                4 (x2)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           20 (to L1)
+      L2:     JUMP_FORWARD             3 (to L4)
+      L3:     POP_TOP
+              JUMP_BACKWARD           24 (to L1)
+      L4:     LOAD_FAST_LOAD_FAST     49 (y1, y)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       10 (to L6)
+              LOAD_FAST                5 (y2)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_TRUE         2 (to L5)
+              JUMP_BACKWARD           38 (to L1)
+      L5:     NOP
+
+238           POP_TOP
+              RETURN_CONST             1 (True)
+
+237   L6:     POP_TOP
+              JUMP_BACKWARD           44 (to L1)
+
+236   L7:     END_FOR
+              POP_TOP
+
+239           RETURN_CONST             2 (False)
+
+-- is_hunting_zone --
+ 244            RESUME                   0
+
+ 246            LOAD_GLOBAL              0 (win32gui)
+                LOAD_ATTR                2 (GetForegroundWindow)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               0 (hwnd)
+
+ 247            LOAD_FAST                0 (hwnd)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        1 (to L1)
+
+ 248            RETURN_CONST             2 (False)
+
+ 250    L1:     LOAD_GLOBAL              0 (win32gui)
+                LOAD_ATTR                4 (GetWindowRect)
+                PUSH_NULL
+                LOAD_FAST                0 (hwnd)
+                CALL                     1
+                STORE_FAST               1 (rect)
+
+ 253            LOAD_FAST                1 (rect)
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               3 (1652)
+                BINARY_OP                0 (+)
+
+ 254            LOAD_FAST                1 (rect)
+                LOAD_CONST               4 (1)
+                BINARY_SUBSCR
+                LOAD_CONST               5 (832)
+                BINARY_OP                0 (+)
+
+ 255            LOAD_CONST               6 (4)
+
+ 256            LOAD_CONST               7 (6)
+
+ 252            LOAD_CONST               8 (('left', 'top', 'width', 'height'))
+                BUILD_CONST_KEY_MAP      4
+                STORE_FAST               2 (monitor)
+
+ 259            LOAD_GLOBAL              6 (mss)
+                LOAD_ATTR                6 (mss)
+                PUSH_NULL
+                CALL                     0
+                BEFORE_WITH
+        L2:     STORE_FAST               3 (sct)
+
+ 260            LOAD_GLOBAL              8 (np)
+                LOAD_ATTR               10 (array)
+                PUSH_NULL
+                LOAD_FAST                3 (sct)
+                LOAD_ATTR               13 (grab + NULL|self)
+                LOAD_FAST                2 (monitor)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               4 (img)
+
+ 261            LOAD_GLOBAL             14 (cv2)
+                LOAD_ATTR               16 (cvtColor)
+                PUSH_NULL
+                LOAD_FAST                4 (img)
+                LOAD_GLOBAL             14 (cv2)
+                LOAD_ATTR               18 (COLOR_BGRA2BGR)
+                CALL                     2
+                STORE_FAST               5 (bgr)
+
+ 263            LOAD_GLOBAL              8 (np)
+                LOAD_ATTR               20 (mean)
+                PUSH_NULL
+                LOAD_FAST                5 (bgr)
+                LOAD_ATTR               23 (reshape + NULL|self)
+                LOAD_CONST               9 (-1)
+                LOAD_CONST              10 (3)
+                CALL                     2
+                LOAD_CONST               1 (0)
+                LOAD_CONST              11 (('axis',))
+                CALL_KW                  2
+                STORE_FAST               6 (avg_color)
+
+ 264            LOAD_FAST                6 (avg_color)
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST  120 (b, g)
+                STORE_FAST               9 (r)
+
+ 266            LOAD_GLOBAL             25 (int + NULL)
+                LOAD_FAST                9 (r)
+                CALL                     1
+                STORE_FAST               9 (r)
+
+ 267            LOAD_GLOBAL             25 (int + NULL)
+                LOAD_FAST                8 (g)
+                CALL                     1
+                STORE_FAST               8 (g)
+
+ 268            LOAD_GLOBAL             25 (int + NULL)
+                LOAD_FAST                7 (b)
+                CALL                     1
+                STORE_FAST               7 (b)
+
+ 270            LOAD_GLOBAL             27 (is_safe_zone_color + NULL)
+                LOAD_FAST_LOAD_FAST    152 (r, g)
+                LOAD_FAST                7 (b)
+                CALL                     3
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L4)
+
+ 271            NOP
+
+ 259    L3:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             2 (False)
+
+ 273    L4:     LOAD_GLOBAL             29 (color_match + NULL)
+                LOAD_FAST_LOAD_FAST    152 (r, g)
+                LOAD_FAST                7 (b)
+                LOAD_GLOBAL             30 (WHITE_BASE)
+                LOAD_GLOBAL             32 (WHITE_TOL)
+                CALL                     5
+                STORE_FAST              10 (white_zone)
+
+ 274            LOAD_GLOBAL             29 (color_match + NULL)
+                LOAD_FAST_LOAD_FAST    152 (r, g)
+                LOAD_FAST                7 (b)
+                LOAD_GLOBAL             34 (RED_BASE)
+                LOAD_GLOBAL             36 (RED_TOL)
+                CALL                     5
+                STORE_FAST              11 (red_zone)
+
+ 275            LOAD_GLOBAL             29 (color_match + NULL)
+                LOAD_FAST_LOAD_FAST    152 (r, g)
+                LOAD_FAST                7 (b)
+                LOAD_GLOBAL             38 (SAFE_BASE)
+                LOAD_GLOBAL             40 (SAFE_TOL)
+                CALL                     5
+                STORE_FAST              12 (safe_zone)
+
+ 276            LOAD_GLOBAL             29 (color_match + NULL)
+                LOAD_FAST_LOAD_FAST    152 (r, g)
+                LOAD_FAST                7 (b)
+                LOAD_GLOBAL             42 (SAFE2_BASE)
+                LOAD_GLOBAL             44 (SAFE2_TOL)
+                CALL                     5
+                STORE_FAST              13 (safe_zone2)
+
+ 278            LOAD_FAST               10 (white_zone)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        21 (to L5)
+                LOAD_FAST               11 (red_zone)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        14 (to L5)
+                LOAD_FAST               12 (safe_zone)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         7 (to L5)
+                LOAD_FAST               13 (safe_zone2)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L7)
+
+ 279    L5:     NOP
+
+ 259    L6:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST            12 (True)
+
+ 281    L7:     NOP
+
+ 259    L8:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             2 (False)
+        L9:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L10)
+                RERAISE                  2
+       L10:     POP_TOP
+       L11:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L9 [1] lasti
+  L4 to L6 -> L9 [1] lasti
+  L7 to L8 -> L9 [1] lasti
+  L9 to L11 -> L12 [3] lasti
+
+-- Overlay --
+  --           MAKE_CELL                0 (__class__)
+
+ 287           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Overlay')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (287)
+               STORE_NAME               3 (__firstlineno__)
+
+ 288           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x000002966BA64FE0, file "lineageclassic.py", line 288>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__init__)
+
+ 320           NOP
+
+ 319           LOAD_CONST               6 (('', '', ''))
+               LOAD_CONST               3 (<code object update_points at 0x000002966B9521F0, file "lineageclassic.py", line 319>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (update_points)
+
+ 333           LOAD_CONST               4 (<code object paintEvent at 0x000002966BBE07D0, file "lineageclassic.py", line 333>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (paintEvent)
+               LOAD_CONST               5 (('blue', 'click_color', 'click_text', 'control_text', 'mouse_text', 'my_char_color', 'red', 'zone_text'))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               8 (__classcell__)
+               RETURN_VALUE
+
+-- ControlPanel --
+  --           MAKE_CELL                0 (__class__)
+
+ 422           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('ControlPanel')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (422)
+               STORE_NAME               3 (__firstlineno__)
+
+ 423           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x000002966BBE3F10, file "lineageclassic.py", line 423>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__init__)
+
+ 674           LOAD_CONST               3 (<code object press_capslock at 0x000002966B73DD70, file "lineageclassic.py", line 674>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (press_capslock)
+
+ 685           LOAD_CONST               4 (<code object ensure_capslock_off at 0x000002966B78A970, file "lineageclassic.py", line 685>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (ensure_capslock_off)
+
+ 701           LOAD_CONST               5 (<code object toggle_macro at 0x000002966BB28800, file "lineageclassic.py", line 701>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (toggle_macro)
+
+ 717           LOAD_CONST               6 (<code object press_numlock at 0x000002966BACBB50, file "lineageclassic.py", line 717>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (press_numlock)
+
+ 740           LOAD_CONST               7 (<code object exit_program at 0x000002966BAEC570, file "lineageclassic.py", line 740>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (exit_program)
+
+ 745           LOAD_CONST               8 (<code object auto_save_memo at 0x000002966B7B79B0, file "lineageclassic.py", line 745>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (auto_save_memo)
+
+ 749           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               9 (<code object moveEvent at 0x000002966B7B7B20, file "lineageclassic.py", line 749>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME              11 (moveEvent)
+
+ 754           LOAD_CONST              10 (<code object keep_top at 0x000002966B76EBF0, file "lineageclassic.py", line 754>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (keep_top)
+
+ 766           LOAD_CONST              11 (<code object press_numlock at 0x000002966B71EF50, file "lineageclassic.py", line 766>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (press_numlock)
+
+ 778           LOAD_CONST              12 (<code object show_help_popup at 0x000002966BBE3560, file "lineageclassic.py", line 778>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (show_help_popup)
+
+ 931           LOAD_CONST              13 (<code object save_settings at 0x000002966B5E52A0, file "lineageclassic.py", line 931>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (save_settings)
+
+ 949           LOAD_CONST              14 (<code object load_settings at 0x000002966BBE3950, file "lineageclassic.py", line 949>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (load_settings)
+
+ 967           LOAD_CONST              15 (<code object change_hunt_mode at 0x000002966B927030, file "lineageclassic.py", line 967>)
+               MAKE_FUNCTION
+               STORE_NAME              16 (change_hunt_mode)
+
+ 971           LOAD_CONST              16 (<code object change_hunt_range at 0x000002966B9DFE30, file "lineageclassic.py", line 971>)
+               MAKE_FUNCTION
+               STORE_NAME              17 (change_hunt_range)
+
+ 975           LOAD_CONST              17 (<code object change_loot_range at 0x000002966BB08130, file "lineageclassic.py", line 975>)
+               MAKE_FUNCTION
+               STORE_NAME              18 (change_loot_range)
+
+ 979           LOAD_CONST              18 (<code object change_transform at 0x000002966BB08230, file "lineageclassic.py", line 979>)
+               MAKE_FUNCTION
+               STORE_NAME              19 (change_transform)
+
+ 983           LOAD_CONST              19 (<code object change_move_mode at 0x000002966BB08330, file "lineageclassic.py", line 983>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (change_move_mode)
+
+ 987           LOAD_CONST              20 (<code object change_user_escape at 0x000002966BB08430, file "lineageclassic.py", line 987>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (change_user_escape)
+
+ 991           LOAD_CONST              21 (<code object update_settings_display at 0x000002966B73E0B0, file "lineageclassic.py", line 991>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (update_settings_display)
+               LOAD_CONST              22 (('class_type_box', 'help_button', 'hunt_mode', 'hunt_mode_box', 'hunt_range', 'hunt_range_box', 'loot_range', 'loot_range_box', 'move_mode', 'move_mode_box', 'potion_buy_box', 'start_button', 'status_label', 'stop_button', 'transform', 'transform_box', 'user_escape', 'user_escape_box'))
+               STORE_NAME              23 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              24 (__classcell__)
+               RETURN_VALUE
+
+-- cluster_points --
+1028            RESUME                   0
+
+1030            BUILD_LIST               0
+                STORE_FAST               1 (clusters)
+
+1031            LOAD_CONST               1 (False)
+                BUILD_LIST               1
+                LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST                0 (points)
+                CALL                     1
+                BINARY_OP                5 (*)
+                STORE_FAST               2 (visited)
+
+1033            LOAD_GLOBAL              3 (range + NULL)
+                LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST                0 (points)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+        L1:     EXTENDED_ARG             1
+                FOR_ITER               289 (to L17)
+                STORE_FAST               3 (i)
+
+1035            LOAD_FAST_LOAD_FAST     35 (visited, i)
+                BINARY_SUBSCR
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L2)
+
+1036            JUMP_BACKWARD           15 (to L1)
+
+1038    L2:     LOAD_FAST_LOAD_FAST      3 (points, i)
+                BINARY_SUBSCR
+                BUILD_LIST               1
+                STORE_FAST               4 (stack)
+
+1039            LOAD_CONST               2 (True)
+                LOAD_FAST_LOAD_FAST     35 (visited, i)
+                STORE_SUBSCR
+
+1040            LOAD_FAST_LOAD_FAST      3 (points, i)
+                BINARY_SUBSCR
+                BUILD_LIST               1
+                STORE_FAST               5 (group)
+
+1042            LOAD_FAST                4 (stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      125 (to L8)
+
+1044    L3:     LOAD_FAST                4 (stack)
+                LOAD_ATTR                5 (pop + NULL|self)
+                CALL                     0
+                STORE_FAST               6 (current)
+
+1046            LOAD_GLOBAL              3 (range + NULL)
+                LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST                0 (points)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+        L4:     FOR_ITER                76 (to L7)
+                STORE_FAST               7 (j)
+
+1047            LOAD_FAST_LOAD_FAST     39 (visited, j)
+                BINARY_SUBSCR
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L5)
+                JUMP_BACKWARD           14 (to L4)
+
+1048    L5:     LOAD_GLOBAL              7 (distance + NULL)
+                LOAD_FAST_LOAD_FAST     96 (current, points)
+                LOAD_FAST                7 (j)
+                BINARY_SUBSCR
+                CALL                     2
+                LOAD_CONST               3 (35)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_TRUE         2 (to L6)
+                JUMP_BACKWARD           34 (to L4)
+
+1049    L6:     LOAD_CONST               2 (True)
+                LOAD_FAST_LOAD_FAST     39 (visited, j)
+                STORE_SUBSCR
+
+1050            LOAD_FAST                4 (stack)
+                LOAD_ATTR                9 (append + NULL|self)
+                LOAD_FAST_LOAD_FAST      7 (points, j)
+                BINARY_SUBSCR
+                CALL                     1
+                POP_TOP
+
+1051            LOAD_FAST                5 (group)
+                LOAD_ATTR                9 (append + NULL|self)
+                LOAD_FAST_LOAD_FAST      7 (points, j)
+                BINARY_SUBSCR
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           78 (to L4)
+
+1046    L7:     END_FOR
+                POP_TOP
+
+1042            LOAD_FAST                4 (stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L8)
+                JUMP_BACKWARD          125 (to L3)
+
+1053    L8:     LOAD_FAST                5 (group)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      8 (p)
+                SWAP                     2
+        L9:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L10:     FOR_ITER                 7 (to L11)
+                STORE_FAST_LOAD_FAST   136 (p, p)
+                LOAD_CONST               4 (0)
+                BINARY_SUBSCR
+                LIST_APPEND              2
+                JUMP_BACKWARD            9 (to L10)
+       L11:     END_FOR
+                POP_TOP
+       L12:     STORE_FAST               9 (xs)
+                STORE_FAST               8 (p)
+
+1054            LOAD_FAST                5 (group)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      8 (p)
+                SWAP                     2
+       L13:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L14:     FOR_ITER                 7 (to L15)
+                STORE_FAST_LOAD_FAST   136 (p, p)
+                LOAD_CONST               5 (1)
+                BINARY_SUBSCR
+                LIST_APPEND              2
+                JUMP_BACKWARD            9 (to L14)
+       L15:     END_FOR
+                POP_TOP
+       L16:     STORE_FAST              10 (ys)
+                STORE_FAST               8 (p)
+
+1056            LOAD_GLOBAL             11 (int + NULL)
+                LOAD_GLOBAL             13 (min + NULL)
+                LOAD_FAST                9 (xs)
+                CALL                     1
+                LOAD_GLOBAL             15 (max + NULL)
+                LOAD_FAST                9 (xs)
+                CALL                     1
+                BINARY_OP                0 (+)
+                LOAD_CONST               6 (2)
+                BINARY_OP               11 (/)
+                CALL                     1
+                STORE_FAST              11 (avg_x)
+
+1057            LOAD_GLOBAL             11 (int + NULL)
+                LOAD_GLOBAL             13 (min + NULL)
+                LOAD_FAST               10 (ys)
+                CALL                     1
+                LOAD_GLOBAL             15 (max + NULL)
+                LOAD_FAST               10 (ys)
+                CALL                     1
+                BINARY_OP                0 (+)
+                LOAD_CONST               6 (2)
+                BINARY_OP               11 (/)
+                CALL                     1
+                STORE_FAST              12 (avg_y)
+
+1059            LOAD_FAST                1 (clusters)
+                LOAD_ATTR                9 (append + NULL|self)
+                LOAD_FAST_LOAD_FAST    188 (avg_x, avg_y)
+                BUILD_TUPLE              2
+                CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          292 (to L1)
+
+1033   L17:     END_FOR
+                POP_TOP
+
+1061            LOAD_FAST                1 (clusters)
+                RETURN_VALUE
+
+  --   L18:     SWAP                     2
+                POP_TOP
+
+1053            SWAP                     2
+                STORE_FAST               8 (p)
+                RERAISE                  0
+
+  --   L19:     SWAP                     2
+                POP_TOP
+
+1054            SWAP                     2
+                STORE_FAST               8 (p)
+                RERAISE                  0
+ExceptionTable:
+  L9 to L12 -> L18 [3]
+  L13 to L16 -> L19 [3]
+
+-- is_notice_active --
+1067           RESUME                   0
+
+1069           LOAD_CONST               1 ((393, 162))
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (notice_x1, notice_y1)
+
+1070           LOAD_CONST               2 ((1526, 198))
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   52 (notice_x2, notice_y2)
+
+1072           LOAD_FAST_LOAD_FAST      2 (img, notice_y1)
+               LOAD_FAST                4 (notice_y2)
+               BUILD_SLICE              2
+               LOAD_FAST_LOAD_FAST     19 (notice_x1, notice_x2)
+               BUILD_SLICE              2
+               BUILD_TUPLE              2
+               BINARY_SUBSCR
+               STORE_FAST               5 (notice_area)
+
+1075           LOAD_FAST                5 (notice_area)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               BUILD_SLICE              2
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               BUILD_SLICE              2
+               LOAD_CONST               0 (None)
+               LOAD_CONST               3 (3)
+               BUILD_SLICE              2
+               BUILD_TUPLE              3
+               BINARY_SUBSCR
+               STORE_FAST               5 (notice_area)
+
+1077           LOAD_GLOBAL              0 (cv2)
+               LOAD_ATTR                2 (cvtColor)
+               PUSH_NULL
+               LOAD_FAST                5 (notice_area)
+               LOAD_GLOBAL              0 (cv2)
+               LOAD_ATTR                4 (COLOR_BGR2HSV)
+               CALL                     2
+               STORE_FAST               6 (hsv)
+
+1079           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               BUILD_LIST               0
+               LOAD_CONST               4 ((18, 150, 150))
+               LIST_EXTEND              1
+               CALL                     1
+               STORE_FAST               7 (lower_yellow)
+
+1080           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (array)
+               PUSH_NULL
+               BUILD_LIST               0
+               LOAD_CONST               5 ((38, 255, 255))
+               LIST_EXTEND              1
+               CALL                     1
+               STORE_FAST               8 (upper_yellow)
+
+1082           LOAD_GLOBAL              0 (cv2)
+               LOAD_ATTR               10 (inRange)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    103 (hsv, lower_yellow)
+               LOAD_FAST                8 (upper_yellow)
+               CALL                     3
+               STORE_FAST               9 (mask)
+
+1084           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               12 (count_nonzero)
+               PUSH_NULL
+               LOAD_FAST                9 (mask)
+               CALL                     1
+               STORE_FAST              10 (yellow_pixels)
+
+1085           LOAD_FAST                9 (mask)
+               LOAD_ATTR               14 (size)
+               STORE_FAST              11 (total_pixels)
+
+1087           LOAD_FAST_LOAD_FAST    171 (yellow_pixels, total_pixels)
+               BINARY_OP               11 (/)
+               STORE_FAST              12 (ratio)
+
+1089           LOAD_FAST               12 (ratio)
+               LOAD_CONST               6 (0.01)
+               COMPARE_OP             132 (>)
+               RETURN_VALUE
+
+-- detection_loop --
+  --             MAKE_CELL              122 (current_mouse_pos)
+
+1095             RESUME                   0
+
+1121             LOAD_CONST               1 (60)
+                 STORE_FAST               2 (FOLLOW_RADIUS)
+
+1122             LOAD_CONST               2 ((817, 242, 1100, 537))
+                 STORE_FAST               3 (FREEZE_ZONE)
+
+1123             LOAD_CONST               3 (1.0)
+                 STORE_FAST               4 (LOCK_DURATION)
+
+1125             LOAD_GLOBAL              0 (mss)
+                 LOAD_ATTR                0 (mss)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_FAST               5 (sct)
+
+1126             LOAD_CONST               0 (None)
+                 STORE_FAST               6 (prev_frame)
+
+1128             LOAD_CONST               4 (0)
+                 STORE_FAST               7 (blink_timer)
+
+1129             LOAD_CONST               5 (True)
+                 STORE_FAST               8 (blink_state)
+
+1130             LOAD_CONST               4 (0)
+                 STORE_FAST               9 (lock_start_time)
+
+1131             LOAD_CONST               6 (0.5)
+                 STORE_FAST              10 (LOCK_TIMEOUT)
+
+1132             LOAD_CONST               7 (False)
+                 STORE_FAST              11 (left_click_active)
+
+1133             LOAD_CONST               0 (None)
+                 STORE_FAST              12 (left_click_start_pos)
+
+1134             LOAD_CONST               7 (False)
+                 STORE_FAST              13 (passed_zone1)
+
+1135             LOAD_CONST               7 (False)
+                 STORE_FAST              14 (passed_zone2)
+
+1137             LOAD_CONST               7 (False)
+                 STORE_FAST              15 (shift_active)
+
+1138             LOAD_CONST               0 (None)
+                 STORE_FAST              16 (shift_start_pos)
+
+1139             LOAD_CONST               7 (False)
+                 STORE_FAST              17 (shift_trigger_ready)
+
+1140             LOAD_CONST               7 (False)
+                 STORE_FAST              18 (shift_final_ready)
+
+1141             LOAD_CONST               7 (False)
+                 STORE_FAST              19 (shift_was_down)
+
+1142             LOAD_CONST               7 (False)
+                 STORE_FAST              20 (shift_waiting_click)
+
+1143             LOAD_CONST               4 (0)
+                 STORE_FAST              21 (prev_shift_state)
+
+1144             LOAD_CONST               4 (0)
+                 STORE_FAST              22 (shift_pressed_time)
+
+1145             LOAD_CONST               7 (False)
+                 STORE_FAST              23 (left_was_down)
+
+1147     L1:     NOP
+
+1149     L2:     LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_FAST              24 (now)
+
+1151             LOAD_FAST                1 (panel)
+                 LOAD_ATTR                4 (class_type_box)
+                 LOAD_ATTR                7 (currentText + NULL|self)
+                 CALL                     0
+                 LOAD_CONST               8 ('����')
+                 COMPARE_OP              72 (==)
+                 STORE_FAST              25 (is_melee)
+
+1157             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR               14 (VK_HOME)
+                 CALL                     1
+                 STORE_FAST              26 (home_state)
+
+1159             LOAD_FAST               26 (home_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE      151 (to L6)
+
+1160             LOAD_GLOBAL             16 (win32gui)
+                 LOAD_ATTR               18 (GetCursorInfo)
+                 PUSH_NULL
+                 CALL                     0
+                 UNPACK_SEQUENCE          3
+                 STORE_FAST              27 (flags)
+                 STORE_FAST              28 (hcursor)
+                 STORE_FAST              29 (_)
+
+1162             LOAD_GLOBAL             20 (MONSTER_CURSORS)
+                 LOAD_ATTR               23 (clear + NULL|self)
+                 CALL                     0
+                 POP_TOP
+
+1163             LOAD_GLOBAL             20 (MONSTER_CURSORS)
+                 LOAD_ATTR               25 (add + NULL|self)
+                 LOAD_FAST               28 (hcursor)
+                 CALL                     1
+                 POP_TOP
+
+1165             LOAD_GLOBAL             27 (open + NULL)
+                 LOAD_GLOBAL             28 (CURSOR_FILE)
+                 LOAD_CONST               9 ('w')
+                 CALL                     2
+                 BEFORE_WITH
+         L3:     STORE_FAST              30 (f)
+
+1166             LOAD_FAST               30 (f)
+                 LOAD_ATTR               31 (write + NULL|self)
+                 LOAD_GLOBAL             33 (str + NULL)
+                 LOAD_FAST               28 (hcursor)
+                 CALL                     1
+                 CALL                     1
+                 POP_TOP
+
+1165     L4:     LOAD_CONST               0 (None)
+                 LOAD_CONST               0 (None)
+                 LOAD_CONST               0 (None)
+                 CALL                     2
+                 POP_TOP
+
+1168     L5:     LOAD_GLOBAL             35 (print + NULL)
+                 LOAD_CONST              10 ('��� �� ����� ���� Ŀ��:')
+                 LOAD_FAST               28 (hcursor)
+                 CALL                     2
+                 POP_TOP
+
+1169             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR               36 (sleep)
+                 PUSH_NULL
+                 LOAD_CONST              11 (0.3)
+                 CALL                     1
+                 POP_TOP
+
+1171     L6:     BUILD_LIST               0
+                 STORE_FAST              31 (red_points)
+
+1174             LOAD_GLOBAL             39 (is_hunting_zone + NULL)
+                 CALL                     0
+                 STORE_FAST              32 (hunting)
+
+1177             LOAD_GLOBAL             40 (np)
+                 LOAD_ATTR               42 (array)
+                 PUSH_NULL
+                 LOAD_FAST                5 (sct)
+                 LOAD_ATTR               45 (grab + NULL|self)
+                 LOAD_GLOBAL             46 (monitor)
+                 CALL                     1
+                 CALL                     1
+                 STORE_FAST              33 (img)
+
+1178             LOAD_GLOBAL             49 (is_notice_active + NULL)
+                 LOAD_FAST               33 (img)
+                 CALL                     1
+                 STORE_FAST              34 (notice_active)
+
+1183             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR               50 (VK_CAPITAL)
+                 CALL                     1
+                 STORE_FAST              35 (caps_state)
+
+1185             LOAD_FAST               35 (caps_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE      122 (to L8)
+                 LOAD_GLOBAL             52 (caps_was_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE       111 (to L8)
+
+1186             LOAD_GLOBAL             54 (detection_on)
+                 TO_BOOL
+                 UNARY_NOT
+                 STORE_GLOBAL            27 (detection_on)
+
+1187             LOAD_CONST               5 (True)
+                 STORE_GLOBAL            26 (caps_was_down)
+
+1189             LOAD_GLOBAL             54 (detection_on)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       60 (to L7)
+
+1190             LOAD_CONST               0 (None)
+                 STORE_GLOBAL            28 (locked_target)
+
+1191             LOAD_CONST               7 (False)
+                 STORE_GLOBAL            29 (blue_active)
+
+1192             LOAD_CONST               4 (0)
+                 STORE_GLOBAL            30 (red_hold_until)
+
+1193             LOAD_CONST               4 (0)
+                 STORE_GLOBAL            31 (manual_red_until)
+
+1194             LOAD_CONST               4 (0)
+                 STORE_GLOBAL            32 (manual_blue_until)
+
+1195             LOAD_GLOBAL             66 (point_history)
+                 LOAD_ATTR               23 (clear + NULL|self)
+                 CALL                     0
+                 POP_TOP
+
+1196             LOAD_CONST               4 (0)
+                 STORE_GLOBAL            34 (last_macro_move_time)
+
+1198             LOAD_FAST                1 (panel)
+                 LOAD_ATTR               70 (status_label)
+                 LOAD_ATTR               73 (setText + NULL|self)
+                 LOAD_CONST              12 ('������ : ON')
+                 CALL                     1
+                 POP_TOP
+                 JUMP_FORWARD            27 (to L8)
+
+1200     L7:     LOAD_FAST                1 (panel)
+                 LOAD_ATTR               70 (status_label)
+                 LOAD_ATTR               73 (setText + NULL|self)
+                 LOAD_CONST              13 ('������ : OFF')
+                 CALL                     1
+                 POP_TOP
+
+1202     L8:     LOAD_FAST               35 (caps_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_FALSE        2 (to L9)
+
+1203             LOAD_CONST               7 (False)
+                 STORE_GLOBAL            26 (caps_was_down)
+
+1208     L9:     LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR               74 (VK_NUMLOCK)
+                 CALL                     1
+                 STORE_FAST              36 (num_state)
+
+1211             LOAD_FAST               36 (num_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE       74 (to L10)
+                 LOAD_GLOBAL             76 (num_was_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        63 (to L10)
+
+1212             LOAD_GLOBAL             35 (print + NULL)
+                 LOAD_CONST              14 ('��ũ�� ����')
+                 CALL                     1
+                 POP_TOP
+
+1213             LOAD_GLOBAL             78 (QtWidgets)
+                 LOAD_ATTR               80 (QApplication)
+                 LOAD_ATTR               83 (quit + NULL|self)
+                 CALL                     0
+                 POP_TOP
+
+1214             LOAD_GLOBAL             84 (sys)
+                 LOAD_ATTR               86 (exit)
+                 PUSH_NULL
+                 LOAD_CONST               4 (0)
+                 CALL                     1
+                 POP_TOP
+
+1216    L10:     LOAD_FAST               36 (num_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE        3 (to L11)
+
+1217             LOAD_CONST               5 (True)
+                 STORE_GLOBAL            38 (num_was_down)
+                 JUMP_FORWARD             2 (to L12)
+
+1219    L11:     LOAD_CONST               7 (False)
+                 STORE_GLOBAL            38 (num_was_down)
+
+1221    L12:     LOAD_GLOBAL             54 (detection_on)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        89 (to L13)
+
+1222             LOAD_CONST               0 (None)
+                 STORE_GLOBAL            28 (locked_target)
+
+1223             LOAD_GLOBAL             66 (point_history)
+                 LOAD_ATTR               23 (clear + NULL|self)
+                 CALL                     0
+                 POP_TOP
+
+1224             LOAD_FAST                0 (overlay)
+                 LOAD_ATTR               89 (update_points + NULL|self)
+                 BUILD_LIST               0
+                 BUILD_LIST               0
+                 LOAD_CONST              15 ('')
+                 LOAD_GLOBAL             90 (QtGui)
+                 LOAD_ATTR               92 (QColor)
+                 PUSH_NULL
+                 LOAD_CONST               4 (0)
+                 LOAD_CONST              16 (191)
+                 LOAD_CONST              17 (255)
+                 CALL                     3
+                 CALL                     4
+                 POP_TOP
+
+1225             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR               36 (sleep)
+                 PUSH_NULL
+                 LOAD_CONST              18 (0.02)
+                 CALL                     1
+                 POP_TOP
+
+1226             EXTENDED_ARG             2
+                 JUMP_BACKWARD          707 (to L1)
+
+1232    L13:     LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR               94 (VK_END)
+                 CALL                     1
+                 STORE_FAST              37 (end_state)
+
+1234             LOAD_FAST               37 (end_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE       61 (to L14)
+                 LOAD_GLOBAL             96 (end_was_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        50 (to L14)
+
+1236             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_CONST               3 (1.0)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            31 (manual_red_until)
+
+1237             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_CONST               3 (1.0)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            32 (manual_blue_until)
+
+1239             LOAD_CONST               5 (True)
+                 STORE_GLOBAL            48 (end_was_down)
+
+1241    L14:     LOAD_FAST               37 (end_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_FALSE        2 (to L15)
+
+1242             LOAD_CONST               7 (False)
+                 STORE_GLOBAL            48 (end_was_down)
+
+1248    L15:     LOAD_GLOBAL             16 (win32gui)
+                 LOAD_ATTR               18 (GetCursorInfo)
+                 PUSH_NULL
+                 CALL                     0
+                 UNPACK_SEQUENCE          3
+                 STORE_FAST              27 (flags)
+                 STORE_FAST              29 (_)
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              38 (mx)
+                 STORE_FAST              39 (my)
+
+1249             LOAD_FAST               38 (mx)
+                 LOAD_FAST               39 (my)
+                 BUILD_TUPLE              2
+                 STORE_FAST              40 (current_pos)
+
+1251             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR               98 (VK_LBUTTON)
+                 CALL                     1
+                 STORE_FAST              41 (left_state)
+
+1252             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR              100 (VK_SHIFT)
+                 CALL                     1
+                 STORE_FAST              42 (shift_state)
+
+1253             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR              102 (VK_RBUTTON)
+                 CALL                     1
+                 STORE_FAST              43 (right_state)
+
+1255             LOAD_FAST               41 (left_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP               2 (<)
+                 STORE_FAST              44 (left_down)
+
+1256             LOAD_FAST               43 (right_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP               2 (<)
+                 STORE_FAST              45 (right_down)
+
+1257             LOAD_FAST               42 (shift_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP               2 (<)
+                 STORE_FAST              46 (shift_down)
+
+1260             LOAD_FAST               46 (shift_down)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE       131 (to L16)
+                 POP_TOP
+
+1261             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR              104 (VK_CONTROL)
+                 CALL                     1
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP               2 (<)
+
+1260             COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        85 (to L16)
+                 POP_TOP
+
+1262             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR              106 (VK_MENU)
+                 CALL                     1
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP               2 (<)
+
+1260             COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        39 (to L16)
+                 POP_TOP
+
+1263             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR              108 (VK_SPACE)
+                 CALL                     1
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP               2 (<)
+
+1259    L16:     STORE_FAST              47 (key_down)
+
+1266             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_FAST              24 (now)
+
+1269             LOAD_FAST               24 (now)
+                 LOAD_GLOBAL             68 (last_macro_move_time)
+                 BINARY_OP               10 (-)
+                 LOAD_CONST              19 (0.12)
+                 COMPARE_OP               2 (<)
+                 STORE_FAST              48 (macro_moving)
+
+1273             LOAD_FAST               48 (macro_moving)
+                 TO_BOOL
+                 UNARY_NOT
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       35 (to L17)
+                 POP_TOP
+
+1274             LOAD_GLOBAL            110 (last_mouse_pos)
+                 LOAD_CONST              20 ((0, 0))
+                 COMPARE_OP             103 (!=)
+
+1273             COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       19 (to L17)
+                 POP_TOP
+
+1275             LOAD_GLOBAL            113 (distance + NULL)
+                 LOAD_FAST               40 (current_pos)
+                 LOAD_GLOBAL            110 (last_mouse_pos)
+                 CALL                     2
+                 LOAD_CONST              21 (4)
+                 COMPARE_OP             132 (>)
+
+1272    L17:     STORE_FAST              49 (mouse_moved)
+
+1279             LOAD_FAST               49 (mouse_moved)
+                 COPY                     1
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         2 (to L18)
+                 POP_TOP
+                 LOAD_FAST               47 (key_down)
+        L18:     STORE_FAST              50 (user_input)
+
+1282             LOAD_FAST               50 (user_input)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       10 (to L19)
+
+1284             LOAD_FAST               24 (now)
+                 LOAD_CONST              22 (0.1)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            32 (manual_blue_until)
+
+1285             LOAD_FAST               24 (now)
+                 LOAD_CONST              22 (0.1)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            31 (manual_red_until)
+
+1292    L19:     LOAD_FAST               44 (left_down)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       19 (to L20)
+                 LOAD_FAST               23 (left_was_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        12 (to L20)
+
+1295             LOAD_FAST               24 (now)
+                 LOAD_CONST              22 (0.1)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            31 (manual_red_until)
+
+1296             LOAD_FAST               24 (now)
+                 LOAD_CONST              22 (0.1)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            32 (manual_blue_until)
+
+1298             LOAD_CONST               5 (True)
+                 STORE_FAST              23 (left_was_down)
+
+1302    L20:     LOAD_FAST               44 (left_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        19 (to L21)
+                 LOAD_FAST               23 (left_was_down)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       12 (to L21)
+
+1305             LOAD_FAST               24 (now)
+                 LOAD_CONST              22 (0.1)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            31 (manual_red_until)
+
+1306             LOAD_FAST               24 (now)
+                 LOAD_CONST              22 (0.1)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            32 (manual_blue_until)
+
+1308             LOAD_CONST               7 (False)
+                 STORE_FAST              23 (left_was_down)
+
+1312    L21:     LOAD_FAST               46 (shift_down)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       19 (to L22)
+                 LOAD_FAST               19 (shift_was_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        12 (to L22)
+
+1314             LOAD_FAST               24 (now)
+                 LOAD_CONST              22 (0.1)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            31 (manual_red_until)
+
+1315             LOAD_FAST               24 (now)
+                 LOAD_CONST              22 (0.1)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            32 (manual_blue_until)
+
+1317             LOAD_CONST               5 (True)
+                 STORE_FAST              19 (shift_was_down)
+
+1321    L22:     LOAD_FAST               46 (shift_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        19 (to L23)
+                 LOAD_FAST               19 (shift_was_down)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       12 (to L23)
+
+1323             LOAD_FAST               24 (now)
+                 LOAD_CONST              22 (0.1)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            31 (manual_red_until)
+
+1324             LOAD_FAST               24 (now)
+                 LOAD_CONST              22 (0.1)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            32 (manual_blue_until)
+
+1326             LOAD_CONST               7 (False)
+                 STORE_FAST              19 (shift_was_down)
+
+1332    L23:     LOAD_FAST               49 (mouse_moved)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        21 (to L24)
+                 LOAD_FAST               44 (left_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        14 (to L24)
+                 LOAD_FAST               45 (right_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         7 (to L24)
+                 LOAD_FAST               47 (key_down)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        3 (to L25)
+
+1333    L24:     LOAD_CONST              23 ('USER CONTROL')
+                 STORE_FAST              51 (control_label)
+                 JUMP_FORWARD             2 (to L26)
+
+1335    L25:     LOAD_CONST              24 ('AUTO CONTROL')
+                 STORE_FAST              51 (control_label)
+
+1337    L26:     LOAD_FAST               40 (current_pos)
+                 STORE_GLOBAL            55 (last_mouse_pos)
+
+1339             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR              114 (VK_F1)
+                 CALL                     1
+                 STORE_FAST              52 (f1_state)
+
+1340             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR               14 (VK_HOME)
+                 CALL                     1
+                 STORE_FAST              26 (home_state)
+
+1346             LOAD_FAST               41 (left_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE       27 (to L27)
+
+1347             LOAD_CONST              25 ('���� Ŭ�� ����')
+                 STORE_FAST              53 (click_text)
+
+1348             LOAD_GLOBAL             90 (QtGui)
+                 LOAD_ATTR               92 (QColor)
+                 PUSH_NULL
+                 LOAD_CONST               4 (0)
+                 LOAD_CONST              17 (255)
+                 LOAD_CONST               4 (0)
+                 CALL                     3
+                 STORE_FAST              54 (click_color)
+                 JUMP_FORWARD            26 (to L28)
+
+1350    L27:     LOAD_CONST              26 ('���� Ŭ�� Ǯ��')
+                 STORE_FAST              53 (click_text)
+
+1351             LOAD_GLOBAL             90 (QtGui)
+                 LOAD_ATTR               92 (QColor)
+                 PUSH_NULL
+                 LOAD_CONST               4 (0)
+                 LOAD_CONST              16 (191)
+                 LOAD_CONST              17 (255)
+                 CALL                     3
+                 STORE_FAST              54 (click_color)
+
+1353    L28:     LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR               10 (GetAsyncKeyState)
+                 PUSH_NULL
+                 LOAD_GLOBAL             12 (win32con)
+                 LOAD_ATTR              102 (VK_RBUTTON)
+                 CALL                     1
+                 STORE_FAST              43 (right_state)
+
+1354             LOAD_FAST               43 (right_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE       13 (to L29)
+                 LOAD_GLOBAL             58 (blue_active)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         2 (to L29)
+
+1355             LOAD_CONST               0 (None)
+                 STORE_GLOBAL            28 (locked_target)
+
+1357    L29:     LOAD_FAST               41 (left_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE       27 (to L30)
+
+1358             LOAD_CONST              25 ('���� Ŭ�� ����')
+                 STORE_FAST              53 (click_text)
+
+1359             LOAD_GLOBAL             90 (QtGui)
+                 LOAD_ATTR               92 (QColor)
+                 PUSH_NULL
+                 LOAD_CONST               4 (0)
+                 LOAD_CONST              17 (255)
+                 LOAD_CONST               4 (0)
+                 CALL                     3
+                 STORE_FAST              54 (click_color)
+                 JUMP_FORWARD            26 (to L31)
+
+1361    L30:     LOAD_CONST              26 ('���� Ŭ�� Ǯ��')
+                 STORE_FAST              53 (click_text)
+
+1362             LOAD_GLOBAL             90 (QtGui)
+                 LOAD_ATTR               92 (QColor)
+                 PUSH_NULL
+                 LOAD_CONST               4 (0)
+                 LOAD_CONST              16 (191)
+                 LOAD_CONST              17 (255)
+                 CALL                     3
+                 STORE_FAST              54 (click_color)
+
+1364    L31:     LOAD_GLOBAL             40 (np)
+                 LOAD_ATTR               42 (array)
+                 PUSH_NULL
+                 LOAD_FAST                5 (sct)
+                 LOAD_ATTR               45 (grab + NULL|self)
+                 LOAD_GLOBAL             46 (monitor)
+                 CALL                     1
+                 CALL                     1
+                 STORE_FAST              33 (img)
+
+1370             LOAD_FAST               32 (hunting)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         7 (to L32)
+
+1371             BUILD_LIST               0
+                 STORE_FAST              31 (red_points)
+
+1372             BUILD_LIST               0
+                 STORE_FAST              55 (blue_points)
+
+1373             LOAD_CONST               0 (None)
+                 STORE_FAST               6 (prev_frame)
+                 JUMP_FORWARD            59 (to L33)
+
+1376    L32:     LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              118 (cvtColor)
+                 PUSH_NULL
+                 LOAD_FAST               33 (img)
+                 LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              120 (COLOR_BGRA2GRAY)
+                 CALL                     2
+                 STORE_FAST              56 (gray)
+
+1378             LOAD_FAST                6 (prev_frame)
+                 POP_JUMP_IF_NOT_NONE    19 (to L33)
+
+1379             LOAD_FAST               56 (gray)
+                 LOAD_ATTR              123 (copy + NULL|self)
+                 CALL                     0
+                 STORE_FAST               6 (prev_frame)
+
+1380             EXTENDED_ARG             6
+                 JUMP_BACKWARD         1721 (to L1)
+
+1382    L33:     BUILD_LIST               0
+                 STORE_FAST              57 (raw_points)
+
+1384             LOAD_FAST                6 (prev_frame)
+                 EXTENDED_ARG             1
+                 POP_JUMP_IF_NONE       457 (to L55)
+
+1386             LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              124 (absdiff)
+                 PUSH_NULL
+                 LOAD_FAST                6 (prev_frame)
+                 LOAD_FAST_CHECK         56 (gray)
+                 CALL                     2
+                 STORE_FAST              58 (diff)
+
+1389             LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              126 (threshold)
+                 PUSH_NULL
+                 LOAD_FAST               58 (diff)
+                 LOAD_CONST              27 (1)
+                 LOAD_CONST              17 (255)
+                 LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              128 (THRESH_BINARY)
+                 CALL                     4
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              29 (_)
+                 STORE_FAST              59 (thresh)
+
+1391             LOAD_GLOBAL             40 (np)
+                 LOAD_ATTR              130 (ones)
+                 PUSH_NULL
+                 LOAD_CONST              28 ((5, 5))
+                 LOAD_GLOBAL             40 (np)
+                 LOAD_ATTR              132 (uint8)
+                 CALL                     2
+                 STORE_FAST              60 (kernel)
+
+1394             LOAD_CONST              29 ((905, 310, 1000, 450))
+                 UNPACK_SEQUENCE          4
+                 STORE_FAST              61 (char_x1)
+                 STORE_FAST              62 (char_y1)
+                 STORE_FAST              63 (char_x2)
+                 STORE_FAST              64 (char_y2)
+
+1397             LOAD_FAST               58 (diff)
+
+1398             LOAD_FAST               62 (char_y1)
+                 LOAD_FAST               64 (char_y2)
+                 BUILD_SLICE              2
+
+1399             LOAD_FAST               61 (char_x1)
+                 LOAD_FAST               63 (char_x2)
+                 BUILD_SLICE              2
+
+1398             BUILD_TUPLE              2
+
+1397             BINARY_SUBSCR
+                 STORE_FAST              65 (char_area)
+
+1402             LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              126 (threshold)
+                 PUSH_NULL
+                 LOAD_FAST               65 (char_area)
+                 LOAD_CONST              27 (1)
+                 LOAD_CONST              17 (255)
+                 LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              128 (THRESH_BINARY)
+                 CALL                     4
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              29 (_)
+                 STORE_FAST              66 (char_thresh)
+
+1407             LOAD_FAST               66 (char_thresh)
+
+1404             LOAD_FAST               59 (thresh)
+
+1405             LOAD_FAST               62 (char_y1)
+                 LOAD_FAST               64 (char_y2)
+                 BUILD_SLICE              2
+
+1406             LOAD_FAST               61 (char_x1)
+                 LOAD_FAST               63 (char_x2)
+                 BUILD_SLICE              2
+
+1405             BUILD_TUPLE              2
+
+1404             STORE_SUBSCR
+
+1409             LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              134 (findContours)
+                 PUSH_NULL
+
+1410             LOAD_FAST               59 (thresh)
+                 LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              136 (RETR_EXTERNAL)
+                 LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              138 (CHAIN_APPROX_SIMPLE)
+
+1409             CALL                     3
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              67 (contours)
+                 STORE_FAST              29 (_)
+
+1413             LOAD_FAST               67 (contours)
+                 GET_ITER
+        L34:     FOR_ITER               223 (to L54)
+                 STORE_FAST              68 (cnt)
+
+1415             LOAD_GLOBAL            116 (cv2)
+                 LOAD_ATTR              140 (boundingRect)
+                 PUSH_NULL
+                 LOAD_FAST               68 (cnt)
+                 CALL                     1
+                 UNPACK_SEQUENCE          4
+                 STORE_FAST              69 (x)
+                 STORE_FAST              70 (y)
+                 STORE_FAST              71 (w)
+                 STORE_FAST              72 (h)
+
+1417             LOAD_FAST               71 (w)
+                 LOAD_GLOBAL            142 (min_monster_size)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_TRUE        10 (to L35)
+                 LOAD_FAST_CHECK         72 (h)
+                 LOAD_GLOBAL            142 (min_monster_size)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE        2 (to L36)
+
+1418    L35:     JUMP_BACKWARD           52 (to L34)
+
+1420    L36:     LOAD_FAST_CHECK         69 (x)
+                 LOAD_FAST_CHECK         71 (w)
+                 LOAD_CONST              30 (2)
+                 BINARY_OP                2 (//)
+                 BINARY_OP                0 (+)
+                 STORE_FAST              73 (cx)
+
+1421             LOAD_FAST_CHECK         70 (y)
+                 LOAD_FAST_CHECK         72 (h)
+                 LOAD_CONST              30 (2)
+                 BINARY_OP                2 (//)
+                 BINARY_OP                0 (+)
+                 STORE_FAST              74 (cy)
+
+1424             LOAD_CONST              31 (939)
+                 LOAD_FAST               73 (cx)
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        6 (to L37)
+                 LOAD_CONST              32 (975)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       21 (to L41)
+                 JUMP_FORWARD             2 (to L38)
+        L37:     POP_TOP
+                 JUMP_FORWARD            18 (to L41)
+        L38:     LOAD_CONST              33 (343)
+                 LOAD_FAST_CHECK         74 (cy)
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        6 (to L39)
+                 LOAD_CONST              34 (446)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        5 (to L41)
+                 JUMP_FORWARD             2 (to L40)
+        L39:     POP_TOP
+                 JUMP_FORWARD             2 (to L41)
+
+1425    L40:     JUMP_BACKWARD          102 (to L34)
+
+1427    L41:     LOAD_GLOBAL            145 (in_exclude_area + NULL)
+                 LOAD_FAST_CHECK         73 (cx)
+                 LOAD_FAST_CHECK         74 (cy)
+                 CALL                     2
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        2 (to L42)
+
+1428             JUMP_BACKWARD          121 (to L34)
+
+1430    L42:     LOAD_FAST_CHECK         73 (cx)
+                 STORE_FAST              75 (real_x)
+
+1431             LOAD_FAST_CHECK         74 (cy)
+                 STORE_FAST              76 (real_y)
+
+1434             LOAD_FAST               34 (notice_active)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       34 (to L47)
+
+1435             LOAD_CONST              35 (393)
+                 LOAD_FAST_CHECK         75 (real_x)
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        6 (to L43)
+                 LOAD_CONST              36 (1526)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       21 (to L47)
+                 JUMP_FORWARD             2 (to L44)
+        L43:     POP_TOP
+                 JUMP_FORWARD            18 (to L47)
+        L44:     LOAD_CONST              37 (162)
+                 LOAD_FAST_CHECK         76 (real_y)
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        6 (to L45)
+                 LOAD_CONST              38 (198)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        5 (to L47)
+                 JUMP_FORWARD             2 (to L46)
+        L45:     POP_TOP
+                 JUMP_FORWARD             2 (to L47)
+
+1436    L46:     JUMP_BACKWARD          166 (to L34)
+
+1438    L47:     LOAD_CONST              39 (240)
+                 LOAD_FAST_CHECK         75 (real_x)
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        8 (to L49)
+                 LOAD_CONST              40 (1680)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_TRUE         2 (to L48)
+                 JUMP_BACKWARD          181 (to L34)
+        L48:     JUMP_FORWARD             3 (to L50)
+        L49:     POP_TOP
+                 JUMP_BACKWARD          185 (to L34)
+        L50:     LOAD_CONST               4 (0)
+                 LOAD_FAST_CHECK         76 (real_y)
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        8 (to L52)
+                 LOAD_CONST              41 (845)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_TRUE         2 (to L51)
+                 JUMP_BACKWARD          200 (to L34)
+        L51:     JUMP_FORWARD             3 (to L53)
+        L52:     POP_TOP
+                 JUMP_BACKWARD          204 (to L34)
+
+1439    L53:     LOAD_FAST               57 (raw_points)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         75 (real_x)
+                 LOAD_FAST_CHECK         76 (real_y)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD          225 (to L34)
+
+1413    L54:     END_FOR
+                 POP_TOP
+
+1441    L55:     LOAD_FAST               32 (hunting)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        5 (to L56)
+                 LOAD_FAST                6 (prev_frame)
+                 POP_JUMP_IF_NONE         2 (to L56)
+
+1442             LOAD_FAST_CHECK         56 (gray)
+                 STORE_FAST               6 (prev_frame)
+
+1444    L56:     LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_FAST              24 (now)
+
+1447             LOAD_GLOBAL            148 (failed_targets)
+                 GET_ITER
+
+1446             LOAD_FAST_AND_CLEAR     77 (p)
+                 LOAD_FAST_AND_CLEAR     78 (t)
+                 SWAP                     3
+        L57:     BUILD_LIST               0
+                 SWAP                     2
+
+1447             GET_ITER
+        L58:     FOR_ITER                25 (to L61)
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              77 (p)
+                 STORE_FAST              78 (t)
+
+1448             LOAD_FAST               24 (now)
+                 LOAD_FAST               78 (t)
+                 BINARY_OP               10 (-)
+                 LOAD_GLOBAL            150 (FAILED_TARGET_TIME)
+                 COMPARE_OP              18 (bool(<))
+
+1447    L59:     POP_JUMP_IF_TRUE         2 (to L60)
+                 JUMP_BACKWARD           21 (to L58)
+        L60:     LOAD_FAST_CHECK         77 (p)
+                 LOAD_FAST_CHECK         78 (t)
+                 BUILD_TUPLE              2
+                 LIST_APPEND              2
+                 JUMP_BACKWARD           27 (to L58)
+        L61:     END_FOR
+                 POP_TOP
+
+1446    L62:     SWAP                     3
+                 STORE_FAST              78 (t)
+                 STORE_FAST              77 (p)
+                 LOAD_GLOBAL            148 (failed_targets)
+                 LOAD_CONST               0 (None)
+                 LOAD_CONST               0 (None)
+                 STORE_SLICE
+
+1451             LOAD_FAST               57 (raw_points)
+                 GET_ITER
+        L63:     FOR_ITER                26 (to L64)
+                 STORE_FAST              77 (p)
+
+1452             LOAD_GLOBAL             66 (point_history)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST               77 (p)
+                 LOAD_FAST               24 (now)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           28 (to L63)
+
+1451    L64:     END_FOR
+                 POP_TOP
+
+1454             BUILD_LIST               0
+                 STORE_FAST              79 (filtered_history)
+
+1456             LOAD_GLOBAL             66 (point_history)
+                 GET_ITER
+        L65:     FOR_ITER               106 (to L73)
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              77 (p)
+                 STORE_FAST              78 (t)
+
+1459             LOAD_CONST              42 (905)
+                 LOAD_FAST               77 (p)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        6 (to L66)
+                 LOAD_CONST              43 (1000)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       54 (to L71)
+                 JUMP_FORWARD             2 (to L67)
+        L66:     POP_TOP
+                 JUMP_FORWARD            51 (to L71)
+        L67:     LOAD_CONST              44 (310)
+                 LOAD_FAST_CHECK         77 (p)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        6 (to L68)
+                 LOAD_CONST              45 (450)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       35 (to L71)
+                 JUMP_FORWARD             2 (to L69)
+        L68:     POP_TOP
+                 JUMP_FORWARD            32 (to L71)
+
+1460    L69:     LOAD_FAST               24 (now)
+                 LOAD_FAST_CHECK         78 (t)
+                 BINARY_OP               10 (-)
+                 LOAD_CONST              19 (0.12)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       21 (to L70)
+
+1461             LOAD_FAST_CHECK         79 (filtered_history)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 LOAD_FAST_CHECK         78 (t)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           74 (to L65)
+
+1460    L70:     JUMP_BACKWARD           76 (to L65)
+
+1465    L71:     LOAD_FAST               24 (now)
+                 LOAD_FAST_CHECK         78 (t)
+                 BINARY_OP               10 (-)
+                 LOAD_CONST              46 (0.15)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_TRUE         2 (to L72)
+                 JUMP_BACKWARD           87 (to L65)
+
+1466    L72:     LOAD_FAST_CHECK         79 (filtered_history)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 LOAD_FAST_CHECK         78 (t)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD          108 (to L65)
+
+1456    L73:     END_FOR
+                 POP_TOP
+
+1468             LOAD_FAST_CHECK         79 (filtered_history)
+                 STORE_GLOBAL            33 (point_history)
+
+1470             LOAD_GLOBAL             66 (point_history)
+                 GET_ITER
+                 LOAD_FAST_AND_CLEAR     77 (p)
+                 LOAD_FAST_AND_CLEAR     78 (t)
+                 SWAP                     3
+        L74:     BUILD_LIST               0
+                 SWAP                     2
+                 GET_ITER
+        L75:     FOR_ITER                 8 (to L76)
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              77 (p)
+                 STORE_FAST              78 (t)
+                 LOAD_FAST               77 (p)
+                 LIST_APPEND              2
+                 JUMP_BACKWARD           10 (to L75)
+        L76:     END_FOR
+                 POP_TOP
+        L77:     STORE_FAST              80 (points_only)
+                 STORE_FAST              77 (p)
+                 STORE_FAST              78 (t)
+
+1472             LOAD_GLOBAL            153 (cluster_points + NULL)
+                 LOAD_FAST               80 (points_only)
+                 CALL                     1
+                 STORE_FAST              31 (red_points)
+
+1478             LOAD_FAST                1 (panel)
+                 LOAD_ATTR              154 (hunt_range_box)
+                 LOAD_ATTR                7 (currentText + NULL|self)
+                 CALL                     0
+                 STORE_FAST              81 (hunt_range)
+
+1480             LOAD_FAST               81 (hunt_range)
+                 LOAD_CONST              47 ('��')
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE        8 (to L78)
+
+1481             LOAD_CONST              48 ((447, 100, 1465, 715))
+                 UNPACK_SEQUENCE          4
+                 STORE_FAST              82 (x1)
+                 STORE_FAST              83 (y1)
+                 STORE_FAST              84 (x2)
+                 STORE_FAST              85 (y2)
+                 JUMP_FORWARD            22 (to L80)
+
+1483    L78:     LOAD_FAST_CHECK         81 (hunt_range)
+                 LOAD_CONST              49 ('��')
+                 COMPARE_OP              88 (bool(==))
+                 POP_JUMP_IF_FALSE        8 (to L79)
+
+1484             LOAD_CONST              50 ((830, 250, 1092, 521))
+                 UNPACK_SEQUENCE          4
+                 STORE_FAST              82 (x1)
+                 STORE_FAST              83 (y1)
+                 STORE_FAST              84 (x2)
+                 STORE_FAST              85 (y2)
+                 JUMP_FORWARD             8 (to L80)
+
+1487    L79:     LOAD_CONST               0 (None)
+                 COPY                     1
+                 STORE_FAST              82 (x1)
+                 COPY                     1
+                 STORE_FAST              83 (y1)
+                 COPY                     1
+                 STORE_FAST              84 (x2)
+                 STORE_FAST              85 (y2)
+
+1489    L80:     LOAD_FAST_CHECK         81 (hunt_range)
+                 LOAD_CONST              51 ('��')
+                 COMPARE_OP             119 (bool(!=))
+                 POP_JUMP_IF_FALSE       73 (to L89)
+
+1490             BUILD_LIST               0
+                 STORE_FAST              86 (filtered)
+
+1491             LOAD_FAST               31 (red_points)
+                 GET_ITER
+        L81:     FOR_ITER                63 (to L88)
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              69 (x)
+                 STORE_FAST              70 (y)
+
+1492             LOAD_FAST_CHECK         82 (x1)
+                 LOAD_FAST               69 (x)
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        8 (to L83)
+                 LOAD_FAST_CHECK         84 (x2)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_TRUE         2 (to L82)
+                 JUMP_BACKWARD           21 (to L81)
+        L82:     JUMP_FORWARD             3 (to L84)
+        L83:     POP_TOP
+                 JUMP_BACKWARD           25 (to L81)
+        L84:     LOAD_FAST_CHECK         83 (y1)
+                 LOAD_FAST_CHECK         70 (y)
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        8 (to L86)
+                 LOAD_FAST_CHECK         85 (y2)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_TRUE         2 (to L85)
+                 JUMP_BACKWARD           40 (to L81)
+        L85:     JUMP_FORWARD             3 (to L87)
+        L86:     POP_TOP
+                 JUMP_BACKWARD           44 (to L81)
+
+1493    L87:     LOAD_FAST_CHECK         86 (filtered)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         69 (x)
+                 LOAD_FAST_CHECK         70 (y)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           65 (to L81)
+
+1491    L88:     END_FOR
+                 POP_TOP
+
+1494             LOAD_FAST_CHECK         86 (filtered)
+                 STORE_FAST              31 (red_points)
+
+1500    L89:     BUILD_LIST               0
+                 STORE_FAST              87 (stabilized)
+
+1502             LOAD_FAST               31 (red_points)
+                 GET_ITER
+        L90:     FOR_ITER               188 (to L92)
+                 STORE_FAST              77 (p)
+
+1504             LOAD_GLOBAL            157 (round + NULL)
+                 LOAD_FAST               77 (p)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_CONST              52 (50)
+                 BINARY_OP               11 (/)
+                 CALL                     1
+                 LOAD_GLOBAL            157 (round + NULL)
+                 LOAD_FAST               77 (p)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_CONST              52 (50)
+                 BINARY_OP               11 (/)
+                 CALL                     1
+                 BUILD_TUPLE              2
+                 STORE_FAST              88 (key)
+
+1506             LOAD_FAST               88 (key)
+                 LOAD_GLOBAL            158 (stable_positions)
+                 CONTAINS_OP              0
+                 POP_JUMP_IF_FALSE      115 (to L91)
+
+1507             LOAD_GLOBAL            158 (stable_positions)
+                 LOAD_FAST_CHECK         88 (key)
+                 BINARY_SUBSCR
+                 STORE_FAST              89 (old)
+
+1508             LOAD_GLOBAL            161 (int + NULL)
+                 LOAD_FAST               89 (old)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_GLOBAL            162 (STABLE_ALPHA)
+                 BINARY_OP                5 (*)
+                 LOAD_FAST_CHECK         77 (p)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_CONST              27 (1)
+                 LOAD_GLOBAL            162 (STABLE_ALPHA)
+                 BINARY_OP               10 (-)
+                 BINARY_OP                5 (*)
+                 BINARY_OP                0 (+)
+                 CALL                     1
+                 STORE_FAST              90 (new_x)
+
+1509             LOAD_GLOBAL            161 (int + NULL)
+                 LOAD_FAST               89 (old)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_GLOBAL            162 (STABLE_ALPHA)
+                 BINARY_OP                5 (*)
+                 LOAD_FAST               77 (p)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_CONST              27 (1)
+                 LOAD_GLOBAL            162 (STABLE_ALPHA)
+                 BINARY_OP               10 (-)
+                 BINARY_OP                5 (*)
+                 BINARY_OP                0 (+)
+                 CALL                     1
+                 STORE_FAST              91 (new_y)
+
+1510             LOAD_FAST               90 (new_x)
+                 LOAD_FAST               91 (new_y)
+                 BUILD_TUPLE              2
+                 LOAD_GLOBAL            158 (stable_positions)
+                 LOAD_FAST               88 (key)
+                 STORE_SUBSCR
+
+1511             LOAD_FAST_CHECK         87 (stabilized)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST               90 (new_x)
+                 LOAD_FAST               91 (new_y)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD          162 (to L90)
+
+1513    L91:     LOAD_FAST_CHECK         77 (p)
+                 LOAD_GLOBAL            158 (stable_positions)
+                 LOAD_FAST_CHECK         88 (key)
+                 STORE_SUBSCR
+
+1514             LOAD_FAST_CHECK         87 (stabilized)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST               77 (p)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD          190 (to L90)
+
+1502    L92:     END_FOR
+                 POP_TOP
+
+1516             LOAD_FAST_CHECK         87 (stabilized)
+                 STORE_FAST              31 (red_points)
+
+1519             BUILD_LIST               0
+                 STORE_FAST              92 (suppressed)
+
+1520             LOAD_FAST               31 (red_points)
+                 GET_ITER
+        L93:     FOR_ITER               121 (to L104)
+                 STORE_FAST              77 (p)
+
+1523             LOAD_CONST              42 (905)
+                 LOAD_FAST               77 (p)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        6 (to L94)
+                 LOAD_CONST              43 (1000)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       41 (to L98)
+                 JUMP_FORWARD             2 (to L95)
+        L94:     POP_TOP
+                 JUMP_FORWARD            38 (to L98)
+        L95:     LOAD_CONST              44 (310)
+                 LOAD_FAST_CHECK         77 (p)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        6 (to L96)
+                 LOAD_CONST              45 (450)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       22 (to L98)
+                 JUMP_FORWARD             2 (to L97)
+        L96:     POP_TOP
+                 JUMP_FORWARD            19 (to L98)
+
+1524    L97:     LOAD_FAST_CHECK         92 (suppressed)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 POP_TOP
+
+1525             JUMP_BACKWARD           60 (to L93)
+
+1528    L98:     LOAD_CONST               7 (False)
+                 STORE_FAST              93 (too_close)
+
+1529             LOAD_FAST_CHECK         92 (suppressed)
+                 GET_ITER
+        L99:     FOR_ITER                27 (to L101)
+                 STORE_FAST              94 (existing)
+
+1530             LOAD_GLOBAL            113 (distance + NULL)
+                 LOAD_FAST_CHECK         77 (p)
+                 LOAD_FAST               94 (existing)
+                 CALL                     2
+                 LOAD_GLOBAL            164 (RED_SUPPRESS_RADIUS)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_TRUE         2 (to L100)
+                 JUMP_BACKWARD           25 (to L99)
+
+1531   L100:     LOAD_CONST               5 (True)
+                 STORE_FAST              93 (too_close)
+
+1532             POP_TOP
+                 JUMP_FORWARD             2 (to L102)
+
+1529   L101:     END_FOR
+                 POP_TOP
+
+1534   L102:     LOAD_FAST_CHECK         93 (too_close)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        2 (to L103)
+                 JUMP_BACKWARD          104 (to L93)
+
+1535   L103:     LOAD_FAST_CHECK         92 (suppressed)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD          123 (to L93)
+
+1520   L104:     END_FOR
+                 POP_TOP
+
+1537             LOAD_FAST_CHECK         92 (suppressed)
+                 STORE_FAST              31 (red_points)
+
+1540             LOAD_CONST              29 ((905, 310, 1000, 450))
+                 STORE_FAST              95 (MY_ZONE)
+
+1542             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_FAST              96 (current_time)
+
+1548             BUILD_LIST               0
+                 STORE_FAST              97 (filtered_red)
+
+1549             BUILD_LIST               0
+                 STORE_FAST              98 (inside_points)
+
+1550             BUILD_LIST               0
+                 STORE_FAST              99 (outside_points)
+
+1552             LOAD_FAST               31 (red_points)
+                 GET_ITER
+       L105:     FOR_ITER                90 (to L111)
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              69 (x)
+                 STORE_FAST              70 (y)
+
+1554             LOAD_FAST_CHECK         95 (MY_ZONE)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_FAST               69 (x)
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        9 (to L106)
+                 LOAD_FAST_CHECK         95 (MY_ZONE)
+                 LOAD_CONST              30 (2)
+                 BINARY_SUBSCR
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       46 (to L110)
+                 JUMP_FORWARD             2 (to L107)
+       L106:     POP_TOP
+                 JUMP_FORWARD            43 (to L110)
+
+1555   L107:     LOAD_FAST_CHECK         95 (MY_ZONE)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_FAST_CHECK         70 (y)
+                 SWAP                     2
+                 COPY                     2
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE        9 (to L108)
+                 LOAD_FAST_CHECK         95 (MY_ZONE)
+                 LOAD_CONST              53 (3)
+                 BINARY_SUBSCR
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       24 (to L110)
+                 JUMP_FORWARD             2 (to L109)
+       L108:     POP_TOP
+                 JUMP_FORWARD            21 (to L110)
+
+1556   L109:     LOAD_FAST_CHECK         98 (inside_points)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         69 (x)
+                 LOAD_FAST_CHECK         70 (y)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           71 (to L105)
+
+1558   L110:     LOAD_FAST_CHECK         99 (outside_points)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         69 (x)
+                 LOAD_FAST_CHECK         70 (y)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           92 (to L105)
+
+1552   L111:     END_FOR
+                 POP_TOP
+
+1560             LOAD_FAST_CHECK         98 (inside_points)
+                 LOAD_ATTR              167 (sort + NULL|self)
+                 LOAD_CONST              54 (<code object <lambda> at 0x000002966B932F10, file "lineageclassic.py", line 1560>)
+                 MAKE_FUNCTION
+                 LOAD_CONST              55 (('key',))
+                 CALL_KW                  1
+                 POP_TOP
+
+1562             LOAD_FAST_CHECK         97 (filtered_red)
+                 LOAD_ATTR              169 (extend + NULL|self)
+                 LOAD_FAST               98 (inside_points)
+                 LOAD_CONST               0 (None)
+                 LOAD_CONST              53 (3)
+                 BINARY_SLICE
+                 CALL                     1
+                 POP_TOP
+
+1564             LOAD_FAST               97 (filtered_red)
+                 LOAD_ATTR              169 (extend + NULL|self)
+                 LOAD_FAST_CHECK         99 (outside_points)
+                 CALL                     1
+                 POP_TOP
+
+1566             LOAD_FAST               97 (filtered_red)
+                 STORE_FAST              31 (red_points)
+
+1568             LOAD_GLOBAL             16 (win32gui)
+                 LOAD_ATTR               18 (GetCursorInfo)
+                 PUSH_NULL
+                 CALL                     0
+                 UNPACK_SEQUENCE          3
+                 STORE_FAST              27 (flags)
+                 STORE_FAST              28 (hcursor)
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST              38 (mx)
+                 STORE_FAST              39 (my)
+
+1569             LOAD_FAST               38 (mx)
+                 LOAD_FAST               39 (my)
+                 BUILD_TUPLE              2
+                 STORE_DEREF            122 (current_mouse_pos)
+
+1575             LOAD_FAST               28 (hcursor)
+                 LOAD_GLOBAL             20 (MONSTER_CURSORS)
+                 CONTAINS_OP              0
+                 POP_JUMP_IF_FALSE      169 (to L118)
+                 LOAD_FAST               31 (red_points)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE      162 (to L118)
+
+1577             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_FAST              24 (now)
+
+1579             LOAD_GLOBAL            171 (min + NULL)
+
+1580             LOAD_FAST               31 (red_points)
+
+1581             LOAD_FAST              122 (current_mouse_pos)
+                 BUILD_TUPLE              1
+                 LOAD_CONST              56 (<code object <lambda> at 0x000002966B9330F0, file "lineageclassic.py", line 1581>)
+                 MAKE_FUNCTION
+                 SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+1579             LOAD_CONST              55 (('key',))
+                 CALL_KW                  2
+                 STORE_FAST             100 (nearest)
+
+1584             LOAD_GLOBAL            113 (distance + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_FAST              100 (nearest)
+                 CALL                     2
+                 LOAD_CONST              57 (10)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       15 (to L112)
+
+1586             LOAD_GLOBAL             58 (blue_active)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         4 (to L112)
+
+1587             LOAD_FAST_CHECK        100 (nearest)
+                 STORE_GLOBAL            28 (locked_target)
+
+1588             LOAD_CONST               5 (True)
+                 STORE_GLOBAL            29 (blue_active)
+
+1594   L112:     LOAD_GLOBAL             58 (blue_active)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       17 (to L113)
+                 LOAD_FAST               24 (now)
+                 LOAD_GLOBAL            172 (blue_hold_until)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE        7 (to L113)
+
+1596             LOAD_GLOBAL             56 (locked_target)
+                 STORE_FAST             100 (nearest)
+                 JUMP_FORWARD            68 (to L118)
+
+1600   L113:     LOAD_FAST_CHECK        100 (nearest)
+                 STORE_GLOBAL            28 (locked_target)
+
+1601             LOAD_CONST               5 (True)
+                 STORE_GLOBAL            29 (blue_active)
+
+1603             LOAD_FAST               25 (is_melee)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       50 (to L116)
+
+1605             LOAD_GLOBAL            175 (in_attack_radius + NULL)
+                 LOAD_FAST_CHECK        100 (nearest)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        6 (to L114)
+
+1606             LOAD_FAST               24 (now)
+                 LOAD_CONST               3 (1.0)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            86 (blue_hold_until)
+                 JUMP_FORWARD            33 (to L117)
+
+1608   L114:     LOAD_GLOBAL            177 (in_mid_radius + NULL)
+                 LOAD_FAST_CHECK        100 (nearest)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        6 (to L115)
+
+1609             LOAD_FAST               24 (now)
+                 LOAD_CONST              58 (0.8)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            86 (blue_hold_until)
+                 JUMP_FORWARD            11 (to L117)
+
+1612   L115:     LOAD_FAST               24 (now)
+                 LOAD_CONST              59 (0.2)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            86 (blue_hold_until)
+                 JUMP_FORWARD             5 (to L117)
+
+1615   L116:     LOAD_FAST               24 (now)
+                 LOAD_CONST               3 (1.0)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            86 (blue_hold_until)
+
+1617   L117:     LOAD_FAST               24 (now)
+                 STORE_GLOBAL            89 (last_attack_cursor_time)
+
+1623   L118:     LOAD_FAST               42 (shift_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE      163 (to L123)
+                 LOAD_FAST               19 (shift_was_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE       156 (to L123)
+
+1625             LOAD_FAST               31 (red_points)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE      147 (to L122)
+
+1627             LOAD_GLOBAL            171 (min + NULL)
+
+1628             LOAD_FAST               31 (red_points)
+
+1629             LOAD_FAST              122 (current_mouse_pos)
+                 BUILD_TUPLE              1
+                 LOAD_CONST              60 (<code object <lambda> at 0x000002966B9331E0, file "lineageclassic.py", line 1629>)
+                 MAKE_FUNCTION
+                 SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+1627             LOAD_CONST              55 (('key',))
+                 CALL_KW                  2
+                 STORE_FAST             100 (nearest)
+
+1632             LOAD_GLOBAL            113 (distance + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_FAST              100 (nearest)
+                 CALL                     2
+                 LOAD_CONST              27 (1)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE      117 (to L122)
+
+1633             LOAD_FAST_CHECK        100 (nearest)
+                 STORE_GLOBAL            28 (locked_target)
+
+1634             LOAD_CONST               5 (True)
+                 STORE_GLOBAL            29 (blue_active)
+
+1636             LOAD_FAST               25 (is_melee)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       82 (to L121)
+
+1638             LOAD_GLOBAL            175 (in_attack_radius + NULL)
+                 LOAD_FAST_CHECK        100 (nearest)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       25 (to L119)
+
+1639             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_CONST               3 (1.0)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            86 (blue_hold_until)
+                 JUMP_FORWARD            65 (to L122)
+
+1641   L119:     LOAD_GLOBAL            177 (in_mid_radius + NULL)
+                 LOAD_FAST_CHECK        100 (nearest)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       24 (to L120)
+
+1642             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_CONST              61 (0.7)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            86 (blue_hold_until)
+
+  --   L120:     JUMP_FORWARD            24 (to L122)
+
+1645   L121:     LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_CONST              62 (0.0)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            86 (blue_hold_until)
+
+1647   L122:     LOAD_CONST               5 (True)
+                 STORE_FAST              19 (shift_was_down)
+
+1649   L123:     LOAD_FAST               42 (shift_state)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_FALSE        2 (to L124)
+
+1650             LOAD_CONST               7 (False)
+                 STORE_FAST              19 (shift_was_down)
+
+1657   L124:     BUILD_LIST               0
+                 STORE_FAST              55 (blue_points)
+
+1659             LOAD_CONST              63 (40)
+                 STORE_FAST             101 (MAX_TRACK_DISTANCE)
+
+1660             LOAD_CONST              64 (15)
+                 STORE_FAST             102 (MAX_JUMP_DISTANCE)
+
+1662             LOAD_GLOBAL             58 (blue_active)
+                 TO_BOOL
+                 EXTENDED_ARG             2
+                 POP_JUMP_IF_FALSE      628 (to L141)
+                 LOAD_GLOBAL             56 (locked_target)
+                 TO_BOOL
+                 EXTENDED_ARG             2
+                 POP_JUMP_IF_FALSE      616 (to L141)
+
+1664             LOAD_GLOBAL             16 (win32gui)
+                 LOAD_ATTR               18 (GetCursorInfo)
+                 PUSH_NULL
+                 CALL                     0
+                 UNPACK_SEQUENCE          3
+                 STORE_FAST              27 (flags)
+                 STORE_FAST             103 (cursor_check)
+                 STORE_FAST              29 (_)
+
+1667             LOAD_FAST              103 (cursor_check)
+                 LOAD_GLOBAL             20 (MONSTER_CURSORS)
+                 CONTAINS_OP              0
+                 POP_JUMP_IF_FALSE      121 (to L128)
+
+1669             LOAD_FAST               25 (is_melee)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       90 (to L127)
+
+1671             LOAD_GLOBAL            175 (in_attack_radius + NULL)
+                 LOAD_GLOBAL             56 (locked_target)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       25 (to L125)
+
+1672             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_CONST               6 (0.5)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            86 (blue_hold_until)
+                 JUMP_FORWARD            69 (to L128)
+
+1674   L125:     LOAD_GLOBAL            177 (in_mid_radius + NULL)
+                 LOAD_GLOBAL             56 (locked_target)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       24 (to L126)
+
+1675             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_CONST               6 (0.5)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            86 (blue_hold_until)
+
+  --   L126:     JUMP_FORWARD            24 (to L128)
+
+1678   L127:     LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_CONST               6 (0.5)
+                 BINARY_OP                0 (+)
+                 STORE_GLOBAL            86 (blue_hold_until)
+
+1681   L128:     LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_GLOBAL            172 (blue_hold_until)
+                 COMPARE_OP             148 (bool(>))
+                 POP_JUMP_IF_FALSE        7 (to L129)
+
+1682             LOAD_CONST               7 (False)
+                 STORE_GLOBAL            29 (blue_active)
+
+1683             LOAD_CONST               0 (None)
+                 STORE_GLOBAL            28 (locked_target)
+
+1684             EXTENDED_ARG            14
+                 JUMP_BACKWARD         3719 (to L1)
+
+1690   L129:     LOAD_FAST               31 (red_points)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE      183 (to L138)
+
+1693             LOAD_FAST               31 (red_points)
+                 GET_ITER
+
+1692             LOAD_FAST_AND_CLEAR     77 (p)
+                 SWAP                     2
+       L130:     BUILD_LIST               0
+                 SWAP                     2
+
+1693             GET_ITER
+       L131:     FOR_ITER                40 (to L136)
+                 STORE_FAST              77 (p)
+
+1694             LOAD_GLOBAL             56 (locked_target)
+                 TO_BOOL
+
+1693   L132:     POP_JUMP_IF_TRUE         2 (to L133)
+                 JUMP_BACKWARD           16 (to L131)
+
+1694   L133:     LOAD_GLOBAL            113 (distance + NULL)
+                 LOAD_GLOBAL             56 (locked_target)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     2
+                 LOAD_FAST_CHECK        101 (MAX_TRACK_DISTANCE)
+                 COMPARE_OP              58 (bool(<=))
+
+1693   L134:     POP_JUMP_IF_TRUE         2 (to L135)
+                 JUMP_BACKWARD           38 (to L131)
+       L135:     LOAD_FAST_CHECK         77 (p)
+                 LIST_APPEND              2
+                 JUMP_BACKWARD           42 (to L131)
+       L136:     END_FOR
+                 POP_TOP
+
+1692   L137:     STORE_FAST             104 (candidates)
+                 STORE_FAST              77 (p)
+
+1697             LOAD_FAST              104 (candidates)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE      123 (to L138)
+
+1699             LOAD_GLOBAL            171 (min + NULL)
+
+1700             LOAD_FAST_CHECK        104 (candidates)
+
+1701             LOAD_CONST              65 (<code object <lambda> at 0x000002966B9332D0, file "lineageclassic.py", line 1701>)
+                 MAKE_FUNCTION
+
+1699             LOAD_CONST              55 (('key',))
+                 CALL_KW                  2
+                 STORE_FAST             100 (nearest)
+
+1704             LOAD_GLOBAL            113 (distance + NULL)
+                 LOAD_GLOBAL             56 (locked_target)
+                 LOAD_FAST              100 (nearest)
+                 CALL                     2
+                 STORE_FAST             105 (dist)
+
+1706             LOAD_FAST              105 (dist)
+                 LOAD_FAST_CHECK        102 (MAX_JUMP_DISTANCE)
+                 COMPARE_OP              58 (bool(<=))
+                 POP_JUMP_IF_FALSE       90 (to L138)
+                 LOAD_FAST_CHECK        105 (dist)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP             148 (bool(>))
+                 POP_JUMP_IF_FALSE       84 (to L138)
+
+1708             LOAD_FAST_CHECK        100 (nearest)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_GLOBAL             56 (locked_target)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 BINARY_OP               10 (-)
+                 STORE_FAST             106 (dx)
+
+1709             LOAD_FAST              100 (nearest)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_GLOBAL             56 (locked_target)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 BINARY_OP               10 (-)
+                 STORE_FAST             107 (dy)
+
+1711             LOAD_CONST              66 (0.99)
+                 STORE_FAST             108 (ratio)
+
+1713             LOAD_GLOBAL            161 (int + NULL)
+                 LOAD_GLOBAL             56 (locked_target)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_FAST              106 (dx)
+                 LOAD_FAST              108 (ratio)
+                 BINARY_OP                5 (*)
+                 BINARY_OP                0 (+)
+                 CALL                     1
+                 STORE_FAST              90 (new_x)
+
+1714             LOAD_GLOBAL            161 (int + NULL)
+                 LOAD_GLOBAL             56 (locked_target)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_FAST              107 (dy)
+                 LOAD_FAST              108 (ratio)
+                 BINARY_OP                5 (*)
+                 BINARY_OP                0 (+)
+                 CALL                     1
+                 STORE_FAST              91 (new_y)
+
+1716             LOAD_FAST               90 (new_x)
+                 LOAD_FAST               91 (new_y)
+                 BUILD_TUPLE              2
+                 STORE_GLOBAL            28 (locked_target)
+
+1719   L138:     LOAD_FAST               55 (blue_points)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_GLOBAL             56 (locked_target)
+                 CALL                     1
+                 POP_TOP
+
+1725             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_GLOBAL             64 (manual_blue_until)
+                 COMPARE_OP             188 (bool(>=))
+                 POP_JUMP_IF_FALSE      151 (to L140)
+
+1727             LOAD_GLOBAL             56 (locked_target)
+                 POP_JUMP_IF_NOT_NONE     5 (to L139)
+
+1728             LOAD_CONST               7 (False)
+                 STORE_GLOBAL            29 (blue_active)
+
+1729             EXTENDED_ARG            15
+                 JUMP_BACKWARD         3971 (to L1)
+
+1731   L139:     LOAD_GLOBAL             56 (locked_target)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 BINARY_OP               10 (-)
+                 STORE_FAST             106 (dx)
+
+1732             LOAD_GLOBAL             56 (locked_target)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 BINARY_OP               10 (-)
+                 STORE_FAST             107 (dy)
+
+1734             LOAD_GLOBAL            113 (distance + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_GLOBAL             56 (locked_target)
+                 CALL                     2
+                 STORE_FAST             105 (dist)
+
+1736             LOAD_FAST              105 (dist)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP             148 (bool(>))
+                 POP_JUMP_IF_FALSE       87 (to L140)
+
+1738             LOAD_CONST              66 (0.99)
+                 STORE_FAST             109 (speed_ratio)
+
+1740             LOAD_GLOBAL            161 (int + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_FAST_CHECK        106 (dx)
+                 LOAD_FAST              109 (speed_ratio)
+                 BINARY_OP                5 (*)
+                 BINARY_OP                0 (+)
+                 CALL                     1
+                 STORE_FAST             110 (move_x)
+
+1741             LOAD_GLOBAL            161 (int + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_FAST_CHECK        107 (dy)
+                 LOAD_FAST              109 (speed_ratio)
+                 BINARY_OP                5 (*)
+                 BINARY_OP                0 (+)
+                 CALL                     1
+                 STORE_FAST             111 (move_y)
+
+1743             LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR              180 (SetCursorPos)
+                 PUSH_NULL
+                 LOAD_FAST              110 (move_x)
+                 LOAD_FAST              111 (move_y)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+
+1744             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_GLOBAL            34 (last_macro_move_time)
+
+1750   L140:     LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_GLOBAL            172 (blue_hold_until)
+                 COMPARE_OP             148 (bool(>))
+                 POP_JUMP_IF_FALSE        4 (to L141)
+
+1751             LOAD_CONST               7 (False)
+                 STORE_GLOBAL            29 (blue_active)
+
+1752             LOAD_CONST               0 (None)
+                 STORE_GLOBAL            28 (locked_target)
+
+1759   L141:     LOAD_GLOBAL             58 (blue_active)
+                 TO_BOOL
+                 EXTENDED_ARG             4
+                 POP_JUMP_IF_TRUE      1251 (to L176)
+
+1760             LOAD_FAST               31 (red_points)
+                 TO_BOOL
+                 EXTENDED_ARG             4
+                 POP_JUMP_IF_FALSE     1243 (to L176)
+
+1761             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_GLOBAL             60 (red_hold_until)
+                 COMPARE_OP             148 (bool(>))
+                 EXTENDED_ARG             4
+                 POP_JUMP_IF_FALSE     1213 (to L176)
+
+1762             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_GLOBAL             62 (manual_red_until)
+                 COMPARE_OP             188 (bool(>=))
+                 EXTENDED_ARG             4
+                 POP_JUMP_IF_FALSE     1183 (to L176)
+
+1765             LOAD_FAST               25 (is_melee)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE      173 (to L148)
+
+1767             BUILD_LIST               0
+                 STORE_FAST             112 (range1)
+
+1768             BUILD_LIST               0
+                 STORE_FAST             113 (range2)
+
+1769             BUILD_LIST               0
+                 STORE_FAST             114 (others)
+
+1771             LOAD_FAST               31 (red_points)
+                 GET_ITER
+       L142:     FOR_ITER                90 (to L145)
+                 STORE_FAST              77 (p)
+
+1773             LOAD_GLOBAL            175 (in_attack_radius + NULL)
+                 LOAD_FAST               77 (p)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       19 (to L143)
+
+1774             LOAD_FAST_CHECK        112 (range1)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           38 (to L142)
+
+1776   L143:     LOAD_GLOBAL            177 (in_mid_radius + NULL)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       19 (to L144)
+
+1777             LOAD_FAST_CHECK        113 (range2)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           73 (to L142)
+
+1780   L144:     LOAD_FAST_CHECK        114 (others)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           92 (to L142)
+
+1771   L145:     END_FOR
+                 POP_TOP
+
+1782             LOAD_FAST_CHECK        112 (range1)
+                 LOAD_ATTR              167 (sort + NULL|self)
+                 LOAD_CONST              67 (<code object <lambda> at 0x000002966B9333C0, file "lineageclassic.py", line 1782>)
+                 MAKE_FUNCTION
+                 LOAD_CONST              55 (('key',))
+                 CALL_KW                  1
+                 POP_TOP
+
+1783             LOAD_FAST_CHECK        113 (range2)
+                 LOAD_ATTR              167 (sort + NULL|self)
+                 LOAD_CONST              68 (<code object <lambda> at 0x000002966B9334B0, file "lineageclassic.py", line 1783>)
+                 MAKE_FUNCTION
+                 LOAD_CONST              55 (('key',))
+                 CALL_KW                  1
+                 POP_TOP
+
+1784             LOAD_FAST_CHECK        114 (others)
+                 LOAD_ATTR              167 (sort + NULL|self)
+                 LOAD_CONST              69 (<code object <lambda> at 0x000002966B9335A0, file "lineageclassic.py", line 1784>)
+                 MAKE_FUNCTION
+                 LOAD_CONST              55 (('key',))
+                 CALL_KW                  1
+                 POP_TOP
+
+1786             LOAD_FAST              112 (range1)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        3 (to L146)
+
+1787             LOAD_FAST_CHECK        112 (range1)
+                 STORE_FAST             115 (sorted_points)
+                 JUMP_FORWARD            24 (to L149)
+
+1789   L146:     LOAD_FAST_CHECK        113 (range2)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        3 (to L147)
+
+1790             LOAD_FAST_CHECK        113 (range2)
+                 STORE_FAST             115 (sorted_points)
+                 JUMP_FORWARD            14 (to L149)
+
+1793   L147:     LOAD_FAST_CHECK        114 (others)
+                 STORE_FAST             115 (sorted_points)
+                 JUMP_FORWARD            11 (to L149)
+
+1797   L148:     LOAD_GLOBAL            183 (sorted + NULL)
+
+1798             LOAD_FAST               31 (red_points)
+
+1799             LOAD_CONST              70 (<code object <lambda> at 0x000002966B933690, file "lineageclassic.py", line 1799>)
+                 MAKE_FUNCTION
+
+1797             LOAD_CONST              55 (('key',))
+                 CALL_KW                  2
+                 STORE_FAST             115 (sorted_points)
+
+1802   L149:     BUILD_LIST               0
+                 STORE_FAST             116 (filtered_points)
+
+1804             LOAD_FAST_CHECK        115 (sorted_points)
+                 GET_ITER
+       L150:     FOR_ITER                71 (to L156)
+                 STORE_FAST              77 (p)
+
+1806             LOAD_CONST               7 (False)
+                 STORE_FAST             117 (blocked)
+
+1808             LOAD_GLOBAL            148 (failed_targets)
+                 GET_ITER
+       L151:     FOR_ITER                30 (to L153)
+                 UNPACK_SEQUENCE          2
+                 STORE_FAST             118 (fp)
+                 STORE_FAST             119 (ft)
+
+1809             LOAD_GLOBAL            113 (distance + NULL)
+                 LOAD_FAST_CHECK         77 (p)
+                 LOAD_FAST              118 (fp)
+                 CALL                     2
+                 LOAD_GLOBAL            184 (FAILED_RADIUS)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_TRUE         2 (to L152)
+                 JUMP_BACKWARD           28 (to L151)
+
+1810   L152:     LOAD_CONST               5 (True)
+                 STORE_FAST             117 (blocked)
+
+1811             POP_TOP
+                 JUMP_FORWARD             2 (to L154)
+
+1808   L153:     END_FOR
+                 POP_TOP
+
+1813   L154:     LOAD_FAST_CHECK        117 (blocked)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        2 (to L155)
+                 JUMP_BACKWARD           54 (to L150)
+
+1814   L155:     LOAD_FAST_CHECK        116 (filtered_points)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           73 (to L150)
+
+1804   L156:     END_FOR
+                 POP_TOP
+
+1816             LOAD_FAST_CHECK        116 (filtered_points)
+                 STORE_FAST             115 (sorted_points)
+
+1818             LOAD_FAST              115 (sorted_points)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         5 (to L157)
+
+1819             LOAD_CONST               0 (None)
+                 STORE_GLOBAL            28 (locked_target)
+
+1820             EXTENDED_ARG            17
+                 JUMP_BACKWARD         4507 (to L1)
+
+1822   L157:     LOAD_GLOBAL             56 (locked_target)
+                 POP_JUMP_IF_NOT_NONE    26 (to L158)
+
+1823             LOAD_FAST_CHECK        115 (sorted_points)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 STORE_GLOBAL            28 (locked_target)
+
+1824             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_FAST               9 (lock_start_time)
+
+1826   L158:     LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_FAST                9 (lock_start_time)
+                 BINARY_OP               10 (-)
+                 LOAD_FAST               10 (LOCK_TIMEOUT)
+                 COMPARE_OP             148 (bool(>))
+                 POP_JUMP_IF_FALSE       51 (to L159)
+
+1828             LOAD_GLOBAL            148 (failed_targets)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_GLOBAL             56 (locked_target)
+                 LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+
+1829             LOAD_CONST               0 (None)
+                 STORE_GLOBAL            28 (locked_target)
+
+1830             EXTENDED_ARG            18
+                 JUMP_BACKWARD         4619 (to L1)
+
+1832   L159:     LOAD_GLOBAL             56 (locked_target)
+                 STORE_FAST             100 (nearest)
+
+1834             LOAD_FAST              100 (nearest)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 BINARY_OP               10 (-)
+                 STORE_FAST             106 (dx)
+
+1835             LOAD_FAST              100 (nearest)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 BINARY_OP               10 (-)
+                 STORE_FAST             107 (dy)
+
+1837             LOAD_GLOBAL            113 (distance + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_FAST              100 (nearest)
+                 CALL                     2
+                 STORE_FAST             105 (dist)
+
+1839             LOAD_FAST              105 (dist)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP             148 (bool(>))
+                 POP_JUMP_IF_FALSE      167 (to L161)
+
+1841             LOAD_GLOBAL            186 (random)
+                 LOAD_ATTR              188 (uniform)
+                 PUSH_NULL
+                 LOAD_CONST              71 (0.98)
+                 LOAD_CONST               3 (1.0)
+                 CALL                     2
+                 STORE_FAST             109 (speed_ratio)
+
+1843             LOAD_GLOBAL            161 (int + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_FAST_CHECK        106 (dx)
+                 LOAD_FAST              109 (speed_ratio)
+                 BINARY_OP                5 (*)
+                 BINARY_OP                0 (+)
+                 CALL                     1
+                 STORE_FAST             110 (move_x)
+
+1844             LOAD_GLOBAL            161 (int + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_FAST_CHECK        107 (dy)
+                 LOAD_FAST              109 (speed_ratio)
+                 BINARY_OP                5 (*)
+                 BINARY_OP                0 (+)
+                 CALL                     1
+                 STORE_FAST             111 (move_y)
+
+1846             LOAD_FAST_CHECK        105 (dist)
+                 LOAD_CONST              72 (5)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE       10 (to L160)
+
+1847             LOAD_FAST_CHECK        100 (nearest)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 STORE_FAST             110 (move_x)
+
+1848             LOAD_FAST              100 (nearest)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 STORE_FAST             111 (move_y)
+
+1850   L160:     LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR              180 (SetCursorPos)
+                 PUSH_NULL
+                 LOAD_FAST_CHECK        110 (move_x)
+                 LOAD_FAST_CHECK        111 (move_y)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+
+1851             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_GLOBAL            34 (last_macro_move_time)
+
+1853             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR               36 (sleep)
+                 PUSH_NULL
+                 LOAD_GLOBAL            186 (random)
+                 LOAD_ATTR              188 (uniform)
+                 PUSH_NULL
+                 LOAD_CONST              73 (0.001)
+                 LOAD_CONST              74 (0.004)
+                 CALL                     2
+                 CALL                     1
+                 POP_TOP
+
+1856   L161:     LOAD_GLOBAL             16 (win32gui)
+                 LOAD_ATTR               18 (GetCursorInfo)
+                 PUSH_NULL
+                 CALL                     0
+                 UNPACK_SEQUENCE          3
+                 STORE_FAST              27 (flags)
+                 STORE_FAST             103 (cursor_check)
+                 STORE_FAST              29 (_)
+
+1858             LOAD_FAST              103 (cursor_check)
+                 LOAD_GLOBAL             20 (MONSTER_CURSORS)
+                 CONTAINS_OP              0
+                 POP_JUMP_IF_FALSE       22 (to L162)
+
+1860             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_GLOBAL            89 (last_attack_cursor_time)
+                 JUMP_FORWARD            76 (to L163)
+
+1865   L162:     LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 LOAD_GLOBAL            178 (last_attack_cursor_time)
+                 BINARY_OP               10 (-)
+                 LOAD_CONST              11 (0.3)
+                 COMPARE_OP             148 (bool(>))
+                 POP_JUMP_IF_FALSE       44 (to L163)
+
+1867             LOAD_GLOBAL            148 (failed_targets)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK        100 (nearest)
+                 LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+
+1868             LOAD_CONST               0 (None)
+                 STORE_GLOBAL            28 (locked_target)
+
+1871   L163:     LOAD_FAST               25 (is_melee)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE      173 (to L170)
+
+1873             BUILD_LIST               0
+                 STORE_FAST             112 (range1)
+
+1874             BUILD_LIST               0
+                 STORE_FAST             113 (range2)
+
+1875             BUILD_LIST               0
+                 STORE_FAST             114 (others)
+
+1877             LOAD_FAST               31 (red_points)
+                 GET_ITER
+       L164:     FOR_ITER                90 (to L167)
+                 STORE_FAST              77 (p)
+
+1879             LOAD_GLOBAL            175 (in_attack_radius + NULL)
+                 LOAD_FAST               77 (p)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       19 (to L165)
+
+1880             LOAD_FAST_CHECK        112 (range1)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           38 (to L164)
+
+1882   L165:     LOAD_GLOBAL            177 (in_mid_radius + NULL)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       19 (to L166)
+
+1883             LOAD_FAST_CHECK        113 (range2)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           73 (to L164)
+
+1886   L166:     LOAD_FAST_CHECK        114 (others)
+                 LOAD_ATTR              147 (append + NULL|self)
+                 LOAD_FAST_CHECK         77 (p)
+                 CALL                     1
+                 POP_TOP
+                 JUMP_BACKWARD           92 (to L164)
+
+1877   L167:     END_FOR
+                 POP_TOP
+
+1888             LOAD_FAST_CHECK        112 (range1)
+                 LOAD_ATTR              167 (sort + NULL|self)
+                 LOAD_CONST              75 (<code object <lambda> at 0x000002966B933780, file "lineageclassic.py", line 1888>)
+                 MAKE_FUNCTION
+                 LOAD_CONST              55 (('key',))
+                 CALL_KW                  1
+                 POP_TOP
+
+1889             LOAD_FAST_CHECK        113 (range2)
+                 LOAD_ATTR              167 (sort + NULL|self)
+                 LOAD_CONST              76 (<code object <lambda> at 0x000002966B933870, file "lineageclassic.py", line 1889>)
+                 MAKE_FUNCTION
+                 LOAD_CONST              55 (('key',))
+                 CALL_KW                  1
+                 POP_TOP
+
+1890             LOAD_FAST_CHECK        114 (others)
+                 LOAD_ATTR              167 (sort + NULL|self)
+                 LOAD_CONST              77 (<code object <lambda> at 0x000002966B933960, file "lineageclassic.py", line 1890>)
+                 MAKE_FUNCTION
+                 LOAD_CONST              55 (('key',))
+                 CALL_KW                  1
+                 POP_TOP
+
+1892             LOAD_FAST              112 (range1)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        3 (to L168)
+
+1893             LOAD_FAST_CHECK        112 (range1)
+                 STORE_FAST             115 (sorted_points)
+                 JUMP_FORWARD            24 (to L171)
+
+1895   L168:     LOAD_FAST_CHECK        113 (range2)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        3 (to L169)
+
+1896             LOAD_FAST_CHECK        113 (range2)
+                 STORE_FAST             115 (sorted_points)
+                 JUMP_FORWARD            14 (to L171)
+
+1899   L169:     LOAD_FAST_CHECK        114 (others)
+                 STORE_FAST             115 (sorted_points)
+                 JUMP_FORWARD            11 (to L171)
+
+1903   L170:     LOAD_GLOBAL            183 (sorted + NULL)
+
+1904             LOAD_FAST               31 (red_points)
+
+1905             LOAD_CONST              78 (<code object <lambda> at 0x000002966B933A50, file "lineageclassic.py", line 1905>)
+                 MAKE_FUNCTION
+
+1903             LOAD_CONST              55 (('key',))
+                 CALL_KW                  2
+                 STORE_FAST             115 (sorted_points)
+
+1908   L171:     LOAD_FAST_CHECK        115 (sorted_points)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        6 (to L172)
+
+1909             LOAD_FAST_CHECK        115 (sorted_points)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 STORE_FAST             100 (nearest)
+                 JUMP_FORWARD             3 (to L173)
+
+1911   L172:     EXTENDED_ARG            20
+                 JUMP_BACKWARD         5172 (to L1)
+
+1913   L173:     LOAD_GLOBAL             58 (blue_active)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE       16 (to L174)
+                 LOAD_FAST               24 (now)
+                 LOAD_GLOBAL            172 (blue_hold_until)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE        6 (to L174)
+
+1914             LOAD_GLOBAL             56 (locked_target)
+                 STORE_FAST             100 (nearest)
+
+1916   L174:     LOAD_FAST_CHECK        100 (nearest)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 BINARY_OP               10 (-)
+                 STORE_FAST             106 (dx)
+
+1917             LOAD_FAST              100 (nearest)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 BINARY_OP               10 (-)
+                 STORE_FAST             107 (dy)
+
+1919             LOAD_GLOBAL            113 (distance + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_FAST              100 (nearest)
+                 CALL                     2
+                 STORE_FAST             105 (dist)
+
+1921             LOAD_FAST              105 (dist)
+                 LOAD_CONST               4 (0)
+                 COMPARE_OP             148 (bool(>))
+                 POP_JUMP_IF_FALSE      167 (to L176)
+
+1923             LOAD_GLOBAL            186 (random)
+                 LOAD_ATTR              188 (uniform)
+                 PUSH_NULL
+                 LOAD_CONST              66 (0.99)
+                 LOAD_CONST               3 (1.0)
+                 CALL                     2
+                 STORE_FAST             109 (speed_ratio)
+
+1925             LOAD_GLOBAL            161 (int + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 LOAD_FAST_CHECK        106 (dx)
+                 LOAD_FAST              109 (speed_ratio)
+                 BINARY_OP                5 (*)
+                 BINARY_OP                0 (+)
+                 CALL                     1
+                 STORE_FAST             110 (move_x)
+
+1926             LOAD_GLOBAL            161 (int + NULL)
+                 LOAD_DEREF             122 (current_mouse_pos)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 LOAD_FAST_CHECK        107 (dy)
+                 LOAD_FAST              109 (speed_ratio)
+                 BINARY_OP                5 (*)
+                 BINARY_OP                0 (+)
+                 CALL                     1
+                 STORE_FAST             111 (move_y)
+
+1929             LOAD_FAST_CHECK        105 (dist)
+                 LOAD_CONST              72 (5)
+                 COMPARE_OP              18 (bool(<))
+                 POP_JUMP_IF_FALSE       10 (to L175)
+
+1930             LOAD_FAST_CHECK        100 (nearest)
+                 LOAD_CONST               4 (0)
+                 BINARY_SUBSCR
+                 STORE_FAST             110 (move_x)
+
+1931             LOAD_FAST              100 (nearest)
+                 LOAD_CONST              27 (1)
+                 BINARY_SUBSCR
+                 STORE_FAST             111 (move_y)
+
+1933   L175:     LOAD_GLOBAL              8 (win32api)
+                 LOAD_ATTR              180 (SetCursorPos)
+                 PUSH_NULL
+                 LOAD_FAST_CHECK        110 (move_x)
+                 LOAD_FAST_CHECK        111 (move_y)
+                 BUILD_TUPLE              2
+                 CALL                     1
+                 POP_TOP
+
+1934             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR                2 (time)
+                 PUSH_NULL
+                 CALL                     0
+                 STORE_GLOBAL            34 (last_macro_move_time)
+
+1935             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR               36 (sleep)
+                 PUSH_NULL
+                 LOAD_GLOBAL            186 (random)
+                 LOAD_ATTR              188 (uniform)
+                 PUSH_NULL
+                 LOAD_CONST              73 (0.001)
+                 LOAD_CONST              79 (0.003)
+                 CALL                     2
+                 CALL                     1
+                 POP_TOP
+
+1937   L176:     LOAD_CONST              80 ('HUNTING ZONE')
+                 STORE_FAST             120 (zone_label)
+
+1938             LOAD_CONST              81 ('L:')
+                 LOAD_FAST               44 (left_down)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        2 (to L177)
+                 LOAD_CONST              82 ('ON')
+                 JUMP_FORWARD             1 (to L178)
+       L177:     LOAD_CONST              83 ('OFF')
+       L178:     FORMAT_SIMPLE
+                 LOAD_CONST              84 ('  R:')
+                 LOAD_FAST               45 (right_down)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        2 (to L179)
+                 LOAD_CONST              82 ('ON')
+                 JUMP_FORWARD             1 (to L180)
+       L179:     LOAD_CONST              83 ('OFF')
+       L180:     FORMAT_SIMPLE
+                 BUILD_STRING             4
+                 STORE_FAST             121 (mouse_label)
+
+1941             LOAD_FAST               32 (hunting)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        3 (to L181)
+
+1942             LOAD_CONST              80 ('HUNTING ZONE')
+                 STORE_FAST             120 (zone_label)
+                 JUMP_FORWARD             2 (to L182)
+
+1944   L181:     LOAD_CONST              85 ('SAFE ZONE')
+                 STORE_FAST             120 (zone_label)
+
+1947   L182:     LOAD_FAST               49 (mouse_moved)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        21 (to L183)
+                 LOAD_FAST               44 (left_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE        14 (to L183)
+                 LOAD_FAST               45 (right_down)
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         7 (to L183)
+                 LOAD_FAST               47 (key_down)
+                 TO_BOOL
+                 POP_JUMP_IF_FALSE        3 (to L184)
+
+1948   L183:     LOAD_CONST              23 ('USER CONTROL')
+                 STORE_FAST              51 (control_label)
+                 JUMP_FORWARD             2 (to L185)
+
+1950   L184:     LOAD_CONST              24 ('AUTO CONTROL')
+                 STORE_FAST              51 (control_label)
+
+1952   L185:     LOAD_FAST                0 (overlay)
+                 LOAD_ATTR               89 (update_points + NULL|self)
+
+1953             LOAD_FAST               31 (red_points)
+
+1954             LOAD_FAST               55 (blue_points)
+
+1955             LOAD_CONST              15 ('')
+
+1956             LOAD_GLOBAL             90 (QtGui)
+                 LOAD_ATTR               92 (QColor)
+                 PUSH_NULL
+                 LOAD_CONST               4 (0)
+                 LOAD_CONST              16 (191)
+                 LOAD_CONST              17 (255)
+                 CALL                     3
+
+1957             LOAD_FAST_CHECK        120 (zone_label)
+
+1958             LOAD_FAST               51 (control_label)
+
+1959             LOAD_CONST              15 ('')
+
+1952             LOAD_CONST              86 (('zone_text', 'control_text', 'mouse_text'))
+                 CALL_KW                  7
+                 POP_TOP
+
+1962             LOAD_GLOBAL              2 (time)
+                 LOAD_ATTR               36 (sleep)
+                 PUSH_NULL
+                 LOAD_CONST              73 (0.001)
+                 CALL                     1
+                 POP_TOP
+
+1147             EXTENDED_ARG            21
+                 JUMP_BACKWARD         5546 (to L2)
+
+1165   L186:     PUSH_EXC_INFO
+                 WITH_EXCEPT_START
+                 TO_BOOL
+                 POP_JUMP_IF_TRUE         1 (to L187)
+                 RERAISE                  2
+       L187:     POP_TOP
+       L188:     POP_EXCEPT
+                 POP_TOP
+                 POP_TOP
+                 EXTENDED_ARG            20
+                 JUMP_BACKWARD_NO_INTERRUPT 5352 (to L5)
+
+  --   L189:     COPY                     3
+                 POP_EXCEPT
+                 RERAISE                  1
+       L190:     SWAP                     2
+                 POP_TOP
+
+1446             SWAP                     3
+                 STORE_FAST              78 (t)
+                 STORE_FAST              77 (p)
+                 RERAISE                  0
+
+  --   L191:     SWAP                     2
+                 POP_TOP
+
+1470             SWAP                     3
+                 STORE_FAST              78 (t)
+                 STORE_FAST              77 (p)
+                 RERAISE                  0
+
+  --   L192:     SWAP                     2
+                 POP_TOP
+
+1692             SWAP                     2
+                 STORE_FAST              77 (p)
+                 RERAISE                  0
+ExceptionTable:
+  L3 to L4 -> L186 [1] lasti
+  L57 to L59 -> L190 [3]
+  L60 to L62 -> L190 [3]
+  L74 to L77 -> L191 [3]
+  L130 to L132 -> L192 [2]
+  L133 to L134 -> L192 [2]
+  L135 to L137 -> L192 [2]
+  L186 to L188 -> L189 [3] lasti
+
+-- find_windows --
+  --           MAKE_CELL                0 (process_name)
+               MAKE_CELL                2 (hwnds)
+
+1982           RESUME                   0
+
+1984           BUILD_LIST               0
+               STORE_DEREF              2 (hwnds)
+
+1986           LOAD_FAST                2 (hwnds)
+               LOAD_FAST                0 (process_name)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object callback at 0x000002966B72B230, file "lineageclassic.py", line 1986>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (callback)
+
+2001           LOAD_GLOBAL              0 (win32gui)
+               LOAD_ATTR                2 (EnumWindows)
+               PUSH_NULL
+               LOAD_FAST                1 (callback)
+               LOAD_CONST               0 (None)
+               CALL                     2
+               POP_TOP
+
+2003           LOAD_DEREF               2 (hwnds)
+               RETURN_VALUE
+
+-- force_topmost_loop --
+2006           RESUME                   0
+
+2008           NOP
+
+2011   L1:     LOAD_GLOBAL              1 (find_windows + NULL)
+               LOAD_CONST               1 ('LC.exe')
+               CALL                     1
+               STORE_FAST               1 (lineage_game)
+
+2013           LOAD_FAST                1 (lineage_game)
+               GET_ITER
+       L2:     FOR_ITER                76 (to L3)
+               STORE_FAST               2 (hwnd)
+
+2015           LOAD_GLOBAL              2 (win32gui)
+               LOAD_ATTR                4 (SetWindowPos)
+               PUSH_NULL
+
+2016           LOAD_FAST                2 (hwnd)
+
+2017           LOAD_GLOBAL              6 (win32con)
+               LOAD_ATTR                8 (HWND_NOTOPMOST)
+
+2018           LOAD_CONST               2 (0)
+               LOAD_CONST               2 (0)
+               LOAD_CONST               2 (0)
+               LOAD_CONST               2 (0)
+
+2019           LOAD_GLOBAL              6 (win32con)
+               LOAD_ATTR               10 (SWP_NOMOVE)
+               LOAD_GLOBAL              6 (win32con)
+               LOAD_ATTR               12 (SWP_NOSIZE)
+               BINARY_OP                7 (|)
+
+2015           CALL                     7
+               POP_TOP
+               JUMP_BACKWARD           78 (to L2)
+
+2013   L3:     END_FOR
+               POP_TOP
+
+2023           LOAD_GLOBAL              1 (find_windows + NULL)
+               LOAD_CONST               3 ('test.exe')
+               CALL                     1
+               STORE_FAST               3 (gzone)
+
+2025           LOAD_FAST                3 (gzone)
+               GET_ITER
+       L4:     FOR_ITER                76 (to L5)
+               STORE_FAST               2 (hwnd)
+
+2027           LOAD_GLOBAL              2 (win32gui)
+               LOAD_ATTR                4 (SetWindowPos)
+               PUSH_NULL
+
+2028           LOAD_FAST                2 (hwnd)
+
+2029           LOAD_GLOBAL              6 (win32con)
+               LOAD_ATTR               14 (HWND_TOPMOST)
+
+2030           LOAD_CONST               2 (0)
+               LOAD_CONST               2 (0)
+               LOAD_CONST               2 (0)
+               LOAD_CONST               2 (0)
+
+2031           LOAD_GLOBAL              6 (win32con)
+               LOAD_ATTR               10 (SWP_NOMOVE)
+               LOAD_GLOBAL              6 (win32con)
+               LOAD_ATTR               12 (SWP_NOSIZE)
+               BINARY_OP                7 (|)
+
+2027           CALL                     7
+               POP_TOP
+               JUMP_BACKWARD           78 (to L4)
+
+2025   L5:     END_FOR
+               POP_TOP
+
+2035           LOAD_GLOBAL             17 (int + NULL)
+               LOAD_FAST                0 (panel)
+               LOAD_ATTR               19 (winId + NULL|self)
+               CALL                     0
+               CALL                     1
+               STORE_FAST               4 (hwnd_panel)
+
+2037           LOAD_GLOBAL              2 (win32gui)
+               LOAD_ATTR                4 (SetWindowPos)
+               PUSH_NULL
+
+2038           LOAD_FAST                4 (hwnd_panel)
+
+2039           LOAD_GLOBAL              6 (win32con)
+               LOAD_ATTR               14 (HWND_TOPMOST)
+
+2040           LOAD_CONST               2 (0)
+               LOAD_CONST               2 (0)
+               LOAD_CONST               2 (0)
+               LOAD_CONST               2 (0)
+
+2041           LOAD_GLOBAL              6 (win32con)
+               LOAD_ATTR               10 (SWP_NOMOVE)
+
+2042           LOAD_GLOBAL              6 (win32con)
+               LOAD_ATTR               12 (SWP_NOSIZE)
+
+2041           BINARY_OP                7 (|)
+
+2043           LOAD_GLOBAL              6 (win32con)
+               LOAD_ATTR               20 (SWP_NOACTIVATE)
+
+2041           BINARY_OP                7 (|)
+
+2037           CALL                     7
+               POP_TOP
+
+2046           LOAD_GLOBAL             22 (time)
+               LOAD_ATTR               24 (sleep)
+               PUSH_NULL
+               LOAD_CONST               4 (5)
+               CALL                     1
+               POP_TOP
+
+2008           EXTENDED_ARG             1
+               JUMP_BACKWARD          326 (to L1)
+

@@ -1,0 +1,13 @@
+﻿# Source Generated with Decompyle++
+# File: _aix.pyc (Python 3.13)
+
+__doc__ = '\nLib/ctypes.util.find_library() support for AIX\nSimilar approach as done for Darwin support by using separate files\nbut unlike Darwin - no extension such as ctypes.macholib.*\n\ndlopen() is an interface to AIX initAndLoad() - primary documentation at:\nhttps://www.ibm.com/support/knowledgecenter/en/ssw_aix_61/com.ibm.aix.basetrf1/dlopen.htm\nhttps://www.ibm.com/support/knowledgecenter/en/ssw_aix_61/com.ibm.aix.basetrf1/load.htm\n\nAIX supports two styles for dlopen(): svr4 (System V Release 4) which is common on posix\nplatforms, but also a BSD style - aka SVR3.\n\nFrom AIX 5.3 Difference Addendum (December 2004)\n2.9 SVR4 linking affinity\nNowadays, there are two major object file formats used by the operating systems:\nXCOFF: The COFF enhanced by IBM and others. The original COFF (Common\nObject File Format) was the base of SVR3 and BSD 4.2 systems.\nELF:   Executable and Linking Format that was developed by AT&T and is a\nbase for SVR4 UNIX.\n\nWhile the shared library content is identical on AIX - one is located as a filepath name\n(svr4 style) and the other is located as a member of an archive (and the archive\nis located as a filepath name).\n\nThe key difference arises when supporting multiple abi formats (i.e., 32 and 64 bit).\nFor svr4 either only one ABI is supported, or there are two directories, or there\nare different file names. The most common solution for multiple ABI is multiple\ndirectories.\n\nFor the XCOFF (aka AIX) style - one directory (one archive file) is sufficient\nas multiple shared libraries can be in the archive - even sharing the same name.\nIn documentation the archive is also referred to as the "base" and the shared\nlibrary object is referred to as the "member".\n\nFor dlopen() on AIX (read initAndLoad()) the calls are similar.\nDefault activity occurs when no path information is provided. When path\ninformation is provided dlopen() does not search any other directories.\n\nFor SVR4 - the shared library name is the name of the file expected: libFOO.so\nFor AIX - the shared library is expressed as base(member). The search is for the\nbase (e.g., libFOO.a) and once the base is found the shared library - identified by\nmember (e.g., libFOO.so, or shr.o) is located and loaded.\n\nThe mode bit RTLD_MEMBER tells initAndLoad() that it needs to use the AIX (SVR3)\nnaming style.\n'
+__author__ = 'Michael Felt <aixtools@felt.demon.nl>'
+import re
+from os import environ, path
+from sys import executable
+from ctypes import c_void_p, sizeof
+from subprocess import Popen, PIPE, DEVNULL
+AIX_ABI = None(c_void_p) * 8
+from sys import maxsize
+# WARNING: Decompyle incomplete
